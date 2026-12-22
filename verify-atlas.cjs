@@ -7,7 +7,7 @@ const context={document:{createElement:()=>({setAttribute(){}})},console};vm.cre
 vm.runInContext(data+'\n'+scripts.slice(0,scripts.indexOf("document.addEventListener('DOMContentLoaded'")),context);
 console.log(vm.runInContext(`(()=>{
  const assert=(c,m)=>{if(!c)throw Error(m)};const errors=[];
- assert(locations.length===175,'count');assert(new Set(locations.map(x=>x.id)).size===175,'id uniqueness');
+ assert(locations.length===180,'count');assert(new Set(locations.map(x=>x.id)).size===180,'id uniqueness');
  for(const e of register.entities){assert(e.citations.length>0,e.id+' lacks evidence');assert(byId.has(e.catalogueTarget||e.id),e.id+' no destination');}
  for(const e of locations){assert(systems[e.system],e.id+' invalid system');if(e.subsystem)assert(systems[e.system].subsystems[e.subsystem],e.id+' invalid subsystem');for(const id of e.related||[])assert(byId.has(id),e.id+' bad related '+id);}
  for(const id of ['cercyon-belt','clashing-rocks'])assert(matches(byId.get(id),{type:'asteroid',work:'all',system:'all',search:''}),id+' filter');
@@ -20,6 +20,15 @@ console.log(vm.runInContext(`(()=>{
  for(const id of ['salamanca','phantasmopolis','sun-proxima','selkirk-yellow-dog']){assert(byId.has(id),id+' missing');assert(card(byId.get(id)).innerHTML,id+' cannot render');}
  assert(card(byId.get('selkirk-planets')).innerHTML.includes('<details class="related">'),'large related list not collapsed');
  for(const x of locations)for(const c of x.citations)assert(!/file p|supplied|Dark Shine Edit/i.test(sourceDetails(c)),'private locator');
+ const plate=register.scenes.find(s=>s.kind==='interpretive');
+ assert(plate.nodes.length===5,'five drawings');
+ const studies=locations.filter(x=>matches(x,{type:'inhabited',work:'all',system:'all',search:''}));
+ assert(studies.length===5,'Inhabited Space filter');
+ for(const n of plate.nodes){
+  const x=byId.get(n.id),d=x.diagram;
+  assert(d&&d.labels.length===2&&d.steps.length>=2&&x.citations.every(c=>c.story===d.story),n.id+' missing comparison');
+  assert(card(x).innerHTML.includes('data-diagram')&&d.essay.startsWith('https://www.arriveateasterwine.com/post/'),n.id+' no diagram link');
+ }
  const allCitations=locations.flatMap(x=>x.citations);
  const works=[...new Set(allCitations.map(c=>c.story))];
  const counts=new Map();
@@ -39,7 +48,7 @@ console.log(vm.runInContext(`(()=>{
   'Quiz Ship Loose':'dahae paleder-world sun-proxima camiroi kentauron-mikron astrobe',
   'Annals of Klepsis':'earth sun-sol sun-proxima sun-alpha sun-beta particular-universe',
   'Six Leagues from Lop':'earth earth-moon mercury venus jupiter saturn saturn-moons jupiter-moons',
-  'Aurelia':'klepsis','Iron Tongue of Midnight':'venus venus-noga prime-world woomago earth'
+  'Aurelia':'klepsis','In the Turpentine Trees':'eagnach-tramway earth earth-moon','Iron Tongue of Midnight':'venus venus-noga prime-world woomago earth'
  }))for(const id of ids.split(' '))assert(counts.get(work).has(id),work+' missing '+id);
  for(const c of Object.values(register.evidence)){
   assert(allCitations.some(a=>a.story===c.story && a.quote.includes(c.quote)),c.story+' map passage missing from index: '+c.locator);

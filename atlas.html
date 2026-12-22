@@ -113,21 +113,26 @@
  .entry h3{font-size:25px}
  .entry-heading{gap:.5rem}
 }
+</style><style>
+.story-interpretation h4{font-weight:500;margin:1rem 0 .25rem}
+.story-links{display:flex;align-items:center;gap:0 1.1rem;flex-wrap:wrap;margin:0 0 .6rem}
+.story-links a{font:14px system-ui,sans-serif;min-height:44px;display:flex;align-items:center}
+@media print{.story-links{display:none}}
 </style></head><body id="top"><script type="text/javascript">if(self!==top)document.body.classList.add("embedded");</script>
 <a class="skip-link" href="#entries">Skip to entries</a>
 <header class="masthead"><div class="masthead-inner"><p class="eyebrow">R. A. Lafferty</p><h1>Celestial Atlas</h1><p class="deck">Worlds, moons, and other realms in the fiction.</p></div></header>
 <main class="layout"><aside class="sidebar" aria-label="Browse the atlas"><h2>Find an entry</h2><button class="mobile-browse" id="browse-toggle" aria-expanded="false" aria-controls="browse-body">Search &amp; browse <span class="browse-icon" aria-hidden="true"></span></button><div id="browse-body">
 <label class="filter-field"><span class="label">Search</span><input id="search" type="search" placeholder="Name or passage" autocomplete="off"></label>
 <label class="filter-field"><span class="label">Work</span><select id="story-filter"><option value="all">All works</option></select></label>
-<label class="filter-field"><span class="label">Type</span><select id="type-filter"><option value="all">All types</option><option value="planet">Planets</option><option value="asteroid">Asteroids</option><option value="moon">Moons</option><option value="star">Stars &amp; systems</option><option value="orbital">Orbitals</option><option value="aspect">World aspects</option><option value="group">Groups</option><option value="place">Other places &amp; realms</option><option value="reference">Name references</option></select></label>
+<label class="filter-field"><span class="label">Type</span><select id="type-filter"><option value="all">All types</option><option value="planet">Planets</option><option value="asteroid">Asteroids</option><option value="moon">Moons</option><option value="star">Stars &amp; systems</option><option value="orbital">Orbitals</option><option value="aspect">World aspects</option><option value="group">Groups</option><option value="place">Other places &amp; realms</option><option value="reference">Name references</option><option value="inhabited">Inhabited Space</option></select></label>
 <label class="filter-field"><span class="label">System</span><select id="system-filter"><option value="all">All systems</option></select></label>
 <label class="filter-field"><span class="label">Arrange by</span><select id="order"><option value="alphabet">Name, A–Z</option><option value="system">System</option></select></label>
 <label class="filter-field"><span class="label">Go to an entry</span><select id="jump"><option value="">Choose a place</option></select></label><button id="reset">Clear filters</button><p class="sidebar-note"><a href="#sources">Sources and classifications</a></p></div></aside>
 <div class="content"><div class="toolbar"><p class="results" id="results" role="status" aria-live="polite" aria-atomic="true"></p><button id="all-citations">Open citations</button></div><nav class="alphabet" id="alphabet" aria-label="Jump to a section"></nav><details class="source-note" id="sources"><summary>Sources and classifications</summary>
                 <p>The stellar assignments follow Butler’s catalogue in “World Abounding”: one world around Sol, four around Proxima, six around Alpha, and six around Beta. The catalogue admits only habitable worlds within limits of size and distance.</p>
                 <p>Classifications sometimes differ between works. Aranea is both the Spider Planet and the Spider Asteroid; Proavitus is a big asteroid included among the Alpha worlds. Tarshish is an aspect of Klepsis. Some entries cover a group of bodies.</p>
-                <p>References give the edition and printed page where these could be verified. Other references identify the chapter, section, or scene. The index lists names and aliases first, followed by mentions in descriptions and quotations. Choose a work to limit the citations to that work. The maps show selected places from the index.</p></details><div id="entries" tabindex="-1"></div><div class="empty" id="empty" hidden><h2>No entries found</h2><p>Try another spelling or clear the filters.</p><button id="empty-reset">Clear filters</button></div><noscript><p class="noscript">This atlas needs JavaScript to display its entries and source quotations.</p></noscript></div></main>
-<footer><span>An annotated atlas of Lafferty’s fiction</span><a href="#top">Back to top</a></footer><script src="atlas-data.js?v=20261221-2"></script>
+                <p>References give the edition and printed page where these could be verified. Other references identify the chapter, section, or scene. The index lists names and aliases first, followed by mentions in descriptions and quotations. Choose a work to limit the citations to that work. The maps show selected places from the index. Inhabited Space illustrates five interpretations from “Go Inside.”</p></details><div id="entries" tabindex="-1"></div><div class="empty" id="empty" hidden><h2>No entries found</h2><p>Try another spelling or clear the filters.</p><button id="empty-reset">Clear filters</button></div><noscript><p class="noscript">This atlas needs JavaScript to display its entries and source quotations.</p></noscript></div></main>
+<footer><span>An annotated atlas of Lafferty’s fiction</span><a href="#top">Back to top</a></footer><script src="atlas-data.js?v=20261221-3"></script>
 <script>
 const locations = register.entities.filter(x=>!x.catalogueTarget);
 const systems = {
@@ -165,7 +170,7 @@ const systems = {
         
 const byId=new Map(locations.map(x=>[x.id,x]));
 const novels=['Aurelia','Sindbad: The Thirteenth Voyage','Past Master','The Reefs of Earth','Dark Shine','Iron Tongue of Midnight','Annals of Klepsis','Space Chantey'];
-const types={planet:'Planet',asteroid:'Asteroid',moon:'Moon',orbital:'Orbital',star:'Star or system',aspect:'World aspect',group:'Group',place:'Unclassified place',reference:'Name reference'};
+const types={inhabited:'Inhabited Space',planet:'Planet',asteroid:'Asteroid',moon:'Moon',orbital:'Orbital',star:'Star or system',aspect:'World aspect',group:'Group',place:'Unclassified place',reference:'Name reference'};
 const el=id=>document.getElementById(id);
 function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 const normalize=foldName;
@@ -173,7 +178,7 @@ function title(v){return novels.includes(v)?`<cite>${esc(v)}</cite>`:`“${esc(v
 
 function formatSource(c,escape){
  const text=escape(sourceDetails(c));
- return text.replace(/^(Basilisk|The New Mind|Four Stories|Golden Gate and Other Stories|Magazine of Horror|Nine Hundred Grandmothers|Strange Doings|Chrysalis 2|Galaxy|If|Universe 12|The Back Door of History|Infinity One|Worlds of Tomorrow|Isaac Asimov’s Science Fiction Magazine|Does Anyone Else Have Something Further to Add\?|Snake in His Bosom and Other Stories)(?=[, (])/,'<cite>$1</cite>');
+ return text.replace(/^(The Best of R. A. Lafferty|Lafferty in Orbit|Basilisk|The New Mind|Four Stories|Golden Gate and Other Stories|Magazine of Horror|Nine Hundred Grandmothers|Strange Doings|Chrysalis 2|Galaxy|If|Universe 12|The Back Door of History|Infinity One|Worlds of Tomorrow|Isaac Asimov’s Science Fiction Magazine|Does Anyone Else Have Something Further to Add\?|Snake in His Bosom and Other Stories)(?=[, (])/,'<cite>$1</cite>');
 }
 function foldName(value){
  return (value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘']/g,'')
@@ -197,7 +202,7 @@ function descriptionHtml(text,extraTitles=[]){
 }
 
 const citationText=new Map(locations.flatMap(x=>x.citations.map(c=>[c,normalize([c.story,c.quote,c.speaker,c.note].join(' '))])));
-const descriptionText=new Map(locations.map(x=>[x.id,normalize(x.description)]));
+const descriptionText=new Map(locations.map(x=>[x.id,normalize([x.description,x.diagram?.reading,...(x.placeNames||[]),...(x.diagram?['Inhabited Space','Go Inside']:[])].join(' '))]));
 function rank(x,q,work='all'){
  const name=matchName(x,q);
  if(name<3)return name;
@@ -216,6 +221,7 @@ function card(x,work='all'){
  node.innerHTML=`<div class="entry-heading"><h3 id="heading-${x.id}"><a href="#${x.id}">${esc(x.name)}</a></h3><a class="permalink" href="#${x.id}" aria-label="Direct link to ${esc(x.name)}">Link</a></div>
  <span class="entry-type">${esc(x.typeLabel||types[x.type])}${x.subsystem?' · '+esc(systems[x.system].subsystems[x.subsystem]):''}</span>
  ${x.altName?`<p class="alias">${esc(x.altName)}</p>`:''}<p class="description">${descriptionHtml(x.description,x.descriptionTitles)}</p>
+ ${x.diagram?`<div class="story-interpretation"><h4>Interpretation</h4><p class="description">${esc(x.diagram.reading)}</p><div class="story-links"><a href="./#inhabited/${esc(x.id)}" data-diagram="${esc(x.id)}">View diagram</a><a href="${esc(x.diagram.essay)}" target="_blank" rel="noopener">Story essay</a><a href="${esc(x.diagram.guide)}" target="_blank" rel="noopener">“Go Inside”</a></div></div>`:''}
  ${related.length>8?`<details class="related"><summary>${esc(x.relatedLabel||related.length+' related places')}</summary><ul>${related.map(id=>`<li><a href="#${id}">${esc(byId.get(id).name)}</a></li>`).join('')}</ul></details>`:related.length?`<p class="related">See also: ${related.map(id=>`<a href="#${id}">${esc(byId.get(id).name)}</a>`).join('; ')}.</p>`:''}
  <details class="citations"><summary>${citations.length} ${citations.length===1?'citation':'citations'}<span class="visually-hidden"> for ${esc(x.name)}</span></summary>${citations.map(c=>`<figure class="citation"><blockquote>${esc(c.quote)}</blockquote><figcaption>${title(c.story)}${sourceDetails(c)?`<p>${formatSource(c,esc)}</p>`:''}${c.speaker?`<p>${esc(c.speaker)}</p>`:''}${c.note?`<p>${esc(c.note)}</p>`:''}</figcaption></figure>`).join('')}</details>`;
  return node;
@@ -279,6 +285,11 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.addEventListener('click',e=>{if(!e.target.closest('.sidebar')&&e.target!==el('empty-reset'))closeBrowse();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!el('browse-body').hidden&&mq.matches){closeBrowse();el('browse-toggle').focus();}});
  el('reset').addEventListener('click',closeBrowse);
+ if(parent!==window)document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-diagram]');
+  if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();parent.postMessage({type:'show-diagram',id:a.dataset.diagram},'*');
+ });
  const params=new URLSearchParams(location.search);el('search').value=params.get('q')||'';
  render();revealHash();
  if(location.hash)document.fonts.ready.then(revealHash);

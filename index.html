@@ -280,11 +280,96 @@ body.embedded .header-actions .window-link{font-size:12px}
  .toolbar .view-switch button,.toolbar button{padding:.35rem .3rem}
  .scene-controls{left:6px;right:6px}
 }
+</style><style>@media screen {
+ .is-plate #map-options,.is-plate #options-toggle{display:none!important}
+ .is-plate .toolbar .view-switch button{white-space:nowrap}
+ #plates{height:100%;min-height:0;position:relative;overflow:auto;scrollbar-width:thin;scrollbar-color:#617886 var(--sky);display:flex;flex-direction:column;align-items:center;container-type:inline-size;background:radial-gradient(ellipse at 50% 50%,#172c38,#0c1722 78%);font:400 20px/1.3 var(--serif)}
+ #plates:focus-visible{outline-offset:-4px}
+ #plates button{font:400 14px/1.25 var(--sans);min-height:44px;min-width:44px;padding:.4em .85em;background:#10212e;color:#e4eceb;border:1px solid #5e7988}
+ #plates button:hover{background:#263f50;border-color:#97b3bd}
+ #plates button:focus-visible,.story-picker:focus-within{outline:2px solid #f3cf98;outline-offset:2px}
+ #plates button[aria-pressed="true"]{background:#f2ce98;color:#10212e;border-color:#f2ce98}
+ .plate-nav{align-self:stretch;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;text-align:center;padding:14px 20px;border-bottom:1px solid #344b56}
+ #plates .plate-nav button{font:26px/1 Georgia,serif;padding:0;border-color:#425967}
+ .story-picker{display:block;min-width:0;position:relative;cursor:pointer;border-radius:2px;padding:.2rem 0}
+ .story-picker select{cursor:pointer;position:absolute;inset:0;width:100%;max-width:none;height:100%;opacity:0;font-size:16px}
+ .story-picker option{background:#14212c;color:ivory}
+ .story-picker:hover .story-index{text-decoration:underline;text-underline-offset:4px}
+ .story-index,.plate-role{font:500 11px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.11em;color:#adc8c9;display:block}
+ .story-index:after{content:'';display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:0 0 3px 10px}
+ #story-title{display:block;color:#f7f1e7;font:400 clamp(20px,3.8cqw,29px)/1.1 var(--serif);margin-top:.32rem;text-wrap:balance}
+ .plate{margin:auto 0;width:100%;padding:clamp(18px,4cqw,36px) 18px 20px;box-sizing:border-box;max-width:900px;text-align:center}
+ .paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:clamp(19px,3.55cqw,27px);line-height:1.05}
+ .paired>div{display:flex;flex-direction:column;align-items:center;color:#fbefda;padding:0 10px;min-width:0}
+ .paired>div+div{border-left:1px solid #3b5560}
+ .plate-role{color:#a5c8c7}
+ .illustration{margin:14px 0 10px;width:100%;max-width:335px}
+ .illustration svg{display:block;width:100%;height:auto;max-height:clamp(170px,35vh,244px)}
+ .moments{display:flex;align-items:stretch;justify-content:center;gap:6px;margin:clamp(22px,5cqw,36px) auto 14px}
+ .plate figcaption{color:#e5e9e6;font:400 20px/1.34 var(--serif);max-width:49ch;text-wrap:pretty;margin:auto;min-height:4em}
+ #plates #read-story{display:none}
+ .panel .reading-text{font:400 21px/1.5 var(--serif);margin:.5rem 0}
+ .interpret-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}
+ .interpret-links a{font:14px/1.35 var(--sans);display:flex;align-items:center;min-height:44px;text-underline-offset:3px;color:var(--link)}
+ .panel .interpret-heading{margin:.9em 0 .2em}
+}
+@media screen and (max-width:860px){
+ .is-plate.drawing .map-area{height:auto;max-height:none}
+ .is-plate #plates{height:auto;overflow:visible}
+ #plates #read-story{display:block;margin:0 auto 16px}
+ .is-plate .toolbar #browse{grid-column:2/-1}
+ .is-plate .toolbar{grid-template-columns:minmax(0,1fr) auto}
+ .is-plate .list-view{padding:1rem}
+ .is-plate.drawing .browser{max-height:min(530px,100dvh);box-shadow:0 6px 12px #0004}
+}
+@container (max-width:509px){
+ .plate-nav{padding:12px 10px;gap:6px}
+ #story-title{font-size:20px}
+ .paired{grid-template-columns:1fr;gap:19px;font-size:21px}
+ .paired>div{padding:0}
+ .paired>div+div{border:0}
+ .plate-role,.story-index{font-size:10px}
+ .illustration{margin:5px 0;width:min(100%,243px)}
+ .illustration svg{max-height:154px}
+ .moments{margin:21px auto 14px;gap:5px}
+ .plate{padding:17px 12px 13px}
+ .plate figcaption{font-size:19px;min-height:0}
+ #plates .moments button{font-size:13px;padding:5px 9px}
+}
+@media screen and (min-width:861px){
+ #plates{container-type:size}
+ .plate{padding-block:16px 12px}
+ .moments{margin:21px auto 12px}
+ .plate-nav{padding-block:11px}
+ .illustration svg{max-height:clamp(142px,calc(100cqh - 322px),244px)}
+}
+@container (max-width:509px){
+ .illustration svg{max-height:139px}
+ .paired{gap:14px}
+ .moments{margin:16px auto 12px}
+ .plate{padding:13px 12px}
+}
 </style></head><body><script type="text/javascript">if(self!==top)document.body.classList.add("embedded");</script><a class="skip" href="#reading-panel">Skip to selected place</a><header><div><p class="kicker">R. A. Lafferty</p><h1>Celestial Atlas</h1><p class="subtitle" id="scene-subtitle">Sol and the Centauri suns</p></div><div class="header-tools"><p class="caption" id="scene-caption">The seventeen worlds of Butler’s catalogue in “World Abounding,” with their moons.</p><div class="header-actions"><button id="open-atlas" aria-haspopup="dialog" aria-controls="atlas-dialog">A–Z index</button><a class="window-link" hidden id="open-window" href="https://mumbrumber101-hub.github.io/ngmmy/" target="_blank" rel="noopener" aria-label="Open map in a full browser window">Full window <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2h5v5M14 2 7 9M6 3H2v11h11v-4"/></svg></a></div></div></header>
 <div class="toolbar" aria-label="Map controls"><label>Scene <select id="scene-select"></select></label><button id="browse" aria-expanded="false" aria-controls="browser" aria-label="Find in this scene">Find<span class="long-label"> in this scene</span></button><div class="view-switch" role="group" aria-label="View"><button id="map-mode" aria-pressed="true">3D map</button><button id="list-mode" aria-pressed="false">List</button></div><button class="options-toggle" id="options-toggle" aria-expanded="false" aria-controls="map-options">Options</button><div class="map-options" id="map-options"><label id="region-label">Region <select id="region"><option value="all">Whole scene</option><option value="sol">Sol</option><option value="proxima">Proxima</option><option value="alpha">Alpha</option><option value="beta">Beta</option></select></label><button id="reset">Reset view</button><button id="help-toggle" aria-expanded="false" aria-controls="help">How to explore</button></div></div>
-<section class="help" id="help" hidden aria-label="How to explore"><button class="help-close" id="close-help">Close help</button><p>Drag to turn the scene. Pinch or use the zoom buttons to move closer. Select a world or a connecting line to read its sources. Use Find in this scene or List to choose an entry by name.</p><p>Keyboard: focus the map, then use the arrow keys to turn, + or − to zoom, Home to reset, and [ or ] to move between places. Enter opens the selected place in the reading panel.</p><p>The five scenes show Butler’s catalogue, the island-planets of Selkirk, the voyage of <cite>Space Chantey</cite>, the enclosed worlds, and Aeaea’s shared underground. In the catalogue, lines join each world to its sun and each moon to its world. In the voyage, arrows follow the order of the narrative; the dashed arrow marks the return through reversed time, and the dotted arrow Roadstrum’s disputed report of a last leg by way of Mars. In the enclosed worlds, frames show the model in Barnaby’s study with its city, and the realm inside Toby’s bullet. Sizes and positions are schematic.</p></section>
-<main class="workspace"><div class="map-area" id="map-area"><canvas id="scene" tabindex="0" role="img" aria-label="Rotatable schematic of Sol and the Centauri suns. Use Find in this scene or List for entries in this scene." aria-describedby="scene-instructions"></canvas><p class="scene-note" id="scene-instructions">Drag to turn. Select a place to read about it.</p><div class="scene-controls" id="scene-controls"><button data-turn="left" aria-label="Turn left">←</button><button data-turn="right" aria-label="Turn right">→</button><button data-turn="up" aria-label="Tilt up">↑</button><button data-turn="down" aria-label="Tilt down">↓</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="read-selection">Read selection</button></div><div class="legend" id="legend"><span><i class="swatch"></i>Sun</span><span><i class="swatch world"></i>Catalogue world</span><span><i class="swatch moon"></i>Moon or pair</span></div><div class="list-view" id="list-view" hidden></div><aside class="browser" id="browser" hidden aria-label="Find in this scene"><button class="close" id="close-browser" aria-label="Close place finder">×</button><label for="search">Find in this scene</label><input id="search" type="search" placeholder="Name or alias" autocomplete="off"><p class="counts" id="find-count"></p><button id="search-full-atlas">Search all entries</button><ul id="place-list"></ul></aside></div><div class="reading-header"><button class="reading-back" id="reading-back" aria-controls="reading-panel">← Back to map</button><span>Selected place</span></div><aside class="panel" id="reading-panel" tabindex="-1" aria-label="Selected place and sources"></aside></main>
-<div class="status" id="status" role="status" aria-live="polite"></div><dialog class="atlas-dialog" id="atlas-dialog" aria-label="Celestial Atlas"><div class="atlas-bar"><button id="close-atlas" autofocus>← Back to map</button><h2>Celestial Atlas</h2><a class="window-link" id="atlas-window" href="https://mumbrumber101-hub.github.io/ngmmy/atlas.html" target="_blank" rel="noopener" aria-label="Open atlas in a full browser window">Full window <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2h5v5M14 2 7 9M6 3H2v11h11v-4"/></svg></a></div><iframe class="atlas-frame" id="atlas-frame" title="Celestial Atlas of R. A. Lafferty" sandbox="allow-scripts"></iframe></dialog><noscript><p class="help">This map requires JavaScript.</p></noscript><script src="atlas-data.js?v=20261221-2"></script>
+<section class="help" id="help" hidden aria-label="How to explore"><button class="help-close" id="close-help">Close help</button><p>Drag to turn the scene. Pinch or use the zoom buttons to move closer. Select a world or a connecting line to read its sources. Use Find in this scene or List to choose an entry by name.</p><p>Keyboard: focus the map, then use the arrow keys to turn, + or − to zoom, Home to reset, and [ or ] to move between places. Enter opens the selected place in the reading panel.</p><p>The five maps show Butler’s catalogue, the island-planets of Selkirk, the voyage of <cite>Space Chantey</cite>, the enclosed worlds, and Aeaea’s shared underground. In the catalogue, lines join each world to its sun and each moon to its world. In the voyage, arrows follow the order of the narrative; the dashed arrow marks the return through reversed time, and the dotted arrow Roadstrum’s disputed report of a last leg by way of Mars. In the enclosed worlds, frames show the model in Barnaby’s study with its city, and the realm inside Toby’s bullet. Sizes and positions are schematic.</p><p>Inhabited Space pairs five settings with interpretations proposed in “Go Inside.” Choose a story, then select a detail beneath the diagram to compare the two sides.</p></section>
+<main class="workspace"><div class="map-area" id="map-area"><section id="plates" aria-label="Inhabited Space diagrams" tabindex="-1" hidden>
+ <div class="plate-nav">
+  <button type="button" id="previous-story" aria-label="Previous story">‹</button>
+  <label class="story-picker"><span class="story-index" id="story-index"></span><span id="story-title"></span><select id="story-picker" aria-label="Choose a story"></select></label>
+  <button type="button" id="next-story" aria-label="Next story">›</button>
+ </div>
+ <figure class="plate">
+  <div class="paired">
+   <div><span class="plate-role">Setting</span><div class="illustration" id="depicted"></div><div id="setting-name"></div></div>
+   <div><span class="plate-role">Interpretation</span><div class="illustration" id="inferred"></div><div id="reading-name"></div></div>
+  </div>
+  <div class="moments" id="moments" role="group" aria-label="Select a detail"></div>
+  <figcaption id="plate-caption" aria-live="polite"></figcaption>
+ </figure>
+ <button type="button" id="read-story">Read entry ↓</button>
+</section>
+<canvas id="scene" tabindex="0" role="img" aria-label="Rotatable schematic of Sol and the Centauri suns. Use Find in this scene or List for entries in this scene." aria-describedby="scene-instructions"></canvas><p class="scene-note" id="scene-instructions">Drag to turn. Select a place to read about it.</p><div class="scene-controls" id="scene-controls"><button data-turn="left" aria-label="Turn left">←</button><button data-turn="right" aria-label="Turn right">→</button><button data-turn="up" aria-label="Tilt up">↑</button><button data-turn="down" aria-label="Tilt down">↓</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="read-selection">Read selection</button></div><div class="legend" id="legend"><span><i class="swatch"></i>Sun</span><span><i class="swatch world"></i>Catalogue world</span><span><i class="swatch moon"></i>Moon or pair</span></div><div class="list-view" id="list-view" hidden></div><aside class="browser" id="browser" hidden aria-label="Find in this scene"><button class="close" id="close-browser" aria-label="Close place finder">×</button><label for="search">Find in this scene</label><input id="search" type="search" placeholder="Name or alias" autocomplete="off"><p class="counts" id="find-count"></p><button id="search-full-atlas">Search all entries</button><ul id="place-list"></ul></aside></div><div class="reading-header"><button class="reading-back" id="reading-back" aria-controls="reading-panel">← Back to map</button><span>Selected place</span></div><aside class="panel" id="reading-panel" tabindex="-1" aria-label="Selected place and sources"></aside></main>
+<div class="status" id="status" role="status" aria-live="polite"></div><dialog class="atlas-dialog" id="atlas-dialog" aria-label="Celestial Atlas"><div class="atlas-bar"><button id="close-atlas" autofocus>← Back to map</button><h2>Celestial Atlas</h2><a class="window-link" id="atlas-window" href="https://mumbrumber101-hub.github.io/ngmmy/atlas.html" target="_blank" rel="noopener" aria-label="Open atlas in a full browser window">Full window <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2h5v5M14 2 7 9M6 3H2v11h11v-4"/></svg></a></div><iframe class="atlas-frame" id="atlas-frame" title="Celestial Atlas of R. A. Lafferty" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></dialog><noscript><p class="help">This map requires JavaScript.</p></noscript><script src="atlas-data.js?v=20261221-3"></script>
 <script>
 
 
@@ -332,7 +417,7 @@ function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 const normalized=foldName;
 function formatSource(c,escape){
  const text=escape(sourceDetails(c));
- return text.replace(/^(Basilisk|The New Mind|Four Stories|Golden Gate and Other Stories|Magazine of Horror|Nine Hundred Grandmothers|Strange Doings|Chrysalis 2|Galaxy|If|Universe 12|The Back Door of History|Infinity One|Worlds of Tomorrow|Isaac Asimov’s Science Fiction Magazine|Does Anyone Else Have Something Further to Add\?|Snake in His Bosom and Other Stories)(?=[, (])/,'<cite>$1</cite>');
+ return text.replace(/^(The Best of R. A. Lafferty|Lafferty in Orbit|Basilisk|The New Mind|Four Stories|Golden Gate and Other Stories|Magazine of Horror|Nine Hundred Grandmothers|Strange Doings|Chrysalis 2|Galaxy|If|Universe 12|The Back Door of History|Infinity One|Worlds of Tomorrow|Isaac Asimov’s Science Fiction Magazine|Does Anyone Else Have Something Further to Add\?|Snake in His Bosom and Other Stories)(?=[, (])/,'<cite>$1</cite>');
 }
 function foldName(value){
  return (value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘']/g,'')
@@ -391,8 +476,8 @@ function fitMap(){
    fitY*=width<305?1.3:width<360?1.22:width>440?1.28:1.15;
  }
 }
-function resize(){const r=$('map-area').getBoundingClientRect();width=r.width;height=r.height;if(!width||!height)return;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+'px';canvas.style.height=height+'px';if(ctx)ctx.setTransform(dpr,0,0,dpr,0,0);fitMap();requestDraw();}
-function requestDraw(){if(pending||mode!=='map'||!ctx)return;pending=true;requestAnimationFrame(()=>{pending=false;draw();});}
+function resize(){if(inPlates())return;const r=$('map-area').getBoundingClientRect();width=r.width;height=r.height;if(!width||!height)return;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+'px';canvas.style.height=height+'px';if(ctx)ctx.setTransform(dpr,0,0,dpr,0,0);fitMap();requestDraw();}
+function requestDraw(){if(inPlates()||pending||mode!=='map'||!ctx)return;pending=true;requestAnimationFrame(()=>{pending=false;if(!inPlates()&&mode==='map')draw();});}
 function overlaps(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
 // A name can be displaced by its neighbours. Keep a clear line to its marker.
 function placeMapLabel(n,label,critical,obstacles,bounds){
@@ -573,11 +658,223 @@ function draw(){
   ctx.fillText(label,x+3.5,y+h/2+4.5,w-7);
  }
 }
+// Pair each setting with the proposed reading. All coordinates are schematic.
+function plateDrawing(id,side,phase){
+ const hot='#f2c989',chalk='#cfdfdd',line='#83b5b6',dim='#456570',paper='#11212d',shadow='#0c1722',fill='#233c48';
+ const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ const g=(a,t)=>'<g transform="'+a+'">'+t+'</g>';
+ const p=(d,s=line,w=1,f='none',extra='')=>'<path d="'+d+'" stroke="'+s+'" stroke-width="'+w+'" fill="'+f+'" '+extra+'/>';
+ const rect=(x,y,w,h,s=line,f='none',sw=1)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" stroke="'+s+'" stroke-width="'+sw+'" fill="'+f+'"/>';
+ const dot=(x,y,r,s=line,f=paper,sw=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+sw+'"/>';
+ const type=(x,y,t,c=chalk,s=13)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+s+'" text-anchor="middle" font-family="Georgia,serif">'+t+'</text>';
+ const arrow=(x,y,deg,c=hot)=>g('translate('+x+' '+y+') rotate('+deg+')',p('M-7 -3L0 0 -7 3',c,1.8));
+ const ticks=repeat(4,i=>g('translate('+(i%2?235:5)+' '+(i>1?171:5)+') scale('+(i%2?-1:1)+' '+(i>1?-1:1)+')',p('M0 9V0H9',dim,1)));
+ const title=side?'Interpretation':'Setting';
+ let art='';
+ if(id==='world-city'){
+  // The street plan and the repeat have the same registration.
+  art=repeat(12,i=>{
+   const x=12+i%4*54,y=7+Math.floor(i/4)*54,on=i===5+phase;
+   const ink=on?hot:line,low=on?'#a5865a':dim;
+   let tile='';
+   if(!side){
+    tile=rect(3,3,48,48,low,on?'#483a2b':paper)+rect(7,7,40,40,low);
+    tile+=repeat(4,k=>g('rotate('+k*90+' 27 27)',p('M9 21V9H34V17H17V21Z',ink,.95,on?'#634f35':fill)+p('M13 21V13H34M17 9V17M25 9V17',low,.8)));
+    tile+=dot(27,27,6,ink,paper)+dot(27,27,2,ink,ink);
+    if(on)tile+=rect(0,0,54,54,hot,'none',2)+p('M0 42V0H45',hot,2.2)+arrow(47,0,0);
+   }else{
+    if(on)tile+=rect(0,0,54,54,hot,'#443727',1.8);
+    tile+=repeat(4,k=>g('rotate('+90*k+' 27 27)',
+     p('M27 27Q21 16 27 2Q33 16 27 27Z',ink,1,on?'#695136':fill)+p('M27 6V21',ink,.7)+
+     p('M0 27Q12 28 13 15Q14 3 24 0M7 23Q18 23 22 13M5 19Q3 12 13 13Q8 18 5 19Z',ink,.9)+
+     p('M0 0Q0 10 10 10Q10 0 0 0M2 2L8 8M16 16Q14 9 21 8Q22 15 16 16Z',low,1)));
+    tile+=repeat(8,k=>g('rotate('+45*k+' 27 27)',p('M27 27Q17 21 27 15Q37 21 27 27',ink,.9,paper)))+dot(27,27,5,ink,on?hot:fill);
+   }
+   return g('translate('+x+' '+y+')',tile);
+  });
+ }
+ if(id==='amor-town'){
+  const wet=phase===1;
+  if(!side){
+   art=repeat(2,i=>g('translate('+(i?240:0)+' 0) scale('+(i?-1:1)+' 1)',
+    p('M7 26L57 54V119L7 163Z',dim,1,paper)+p('M7 32L53 58V114L7 151M27 43V137M42 50V123',line)+
+    repeat(3,j=>p('M10 '+(50+j*32)+'L49 '+(68+j*17),dim,.8))+
+    p('M0 169L83 109M28 169L95 109M0 163L76 111',dim,1)));
+   const water=repeat(4,i=>p('M'+(35+i%2*14)+' '+(124+i*9)+'q12 -4 24 0t24 0t24 0t24 0t24 0t24 0',wet?line:dim,.7,'none',wet?'':'stroke-dasharray="2 6"'));
+   art+=water;
+   const hull=p('M29 107H208L192 124H52Z',hot,1.6,'#4b4031')+p('M38 112H199M47 118H193',hot,.8)+
+    rect(52,85,133,22,chalk,fill)+rect(64,66,106,19,chalk,paper)+rect(103,49,30,17,chalk,fill)+
+    p('M42 83H194M56 64H177M97 48H139M118 48V30l13 5-13 3',hot,1.5)+
+    repeat(9,i=>rect(60+i*14,91,7,10,line,shadow,.8))+repeat(7,i=>rect(70+i*14,71,8,9,line,fill,.85))+
+    repeat(2,i=>g('translate('+(77+76*i)+' 0)',p('M-4 66L-6 36H6L4 66Z',chalk,1,paper)+rect(-8,33,16,4,hot,fill)+p('M0 30C12 20 -14 24 -9 12',dim,1)))+
+    dot(118,106,20,hot,paper,2)+dot(118,106,16,hot,paper)+repeat(12,i=>g('rotate('+30*i+' 118 106)',p('M118 89V105',hot,1)))+dot(118,106,4,hot,hot);
+   art+=g(wet?'translate(0 -9)':'rotate(-4 118 115)',hull);
+   if(!wet)art+=type(120,159,'14th Street',hot,14);
+   if(phase===2)art+=p('M172 22q13 6 10 21M180 15q19 10 14 31M188 8q23 13 16 40',hot,1.3);
+  }else{
+   // Section through a channel and its blind side pockets.
+   const edge='M8 45C26 33 42 74 57 50S67 11 82 20S70 80 102 65S130 37 144 47S139 80 164 73S188 32 232 41';
+   const lower='M8 121C30 129 39 84 58 98S74 156 89 153S83 96 108 111S144 152 160 135S153 95 180 103S210 131 232 113';
+   art+=repeat(5,k=>g('translate(0 '+(-k*4)+')',p(edge,k?dim:line,k?.6:1.7))+g('translate(0 '+(k*4)+')',p(lower,k?dim:line,k?.6:1.7)));
+   if(wet)art+=p('M9 77Q54 59 88 86T168 88T231 73M9 87Q54 69 88 96T168 98T231 83',line,1,'none','stroke-dasharray="3 5"');
+   art+=p('M18 83Q60 62 94 82T158 86Q176 80 198 85',hot,1.5,'none','stroke-dasharray="3 4"');
+   if(wet)art+=arrow(204,86,10);
+   else art+=p('M102 84Q82 96 86 126M191 79L201 91M201 79L191 91',hot,1.6);
+   const cell=(x,y,r)=>g('translate('+x+' '+y+') rotate('+r+')',p('M-4 0C-16 -10 -15 6 -30 0',hot,1.1)+p('M-4 0Q2 -7 7 0Q2 7 -4 0Z',hot,1,hot));
+   art+=cell(58,77,-9)+cell(138,93,5)+(wet?cell(191,89,7):cell(86,132,86));
+  }
+ }
+ if(id==='fuerst-house'){
+  const c=phase?line:hot,d=phase?hot:line;
+  if(!side){
+   art=rect(25,17,190,142,dim,paper,2)+rect(29,21,182,134,line)+
+    p('M33 25H207V83H177M162 83H141M125 83H98M83 83H33V25M75 25V64M133 25V62M33 83V114H111M129 114H207V83M56 83V114M188 83V114',chalk,2.7)+
+    repeat(6,k=>p('M'+(60+7*k)+' 86v25',dim,1.6))+
+    p('M103 29V56Q130 56 130 29M189 74H165Q165 50 189 50',dim)+
+    rect(68,120,103,30,d,phase?'#554329':fill,2)+p('M78 124H161V146H78Z',d,.8)+dot(120,135,5,d,d)+
+    repeat(3,k=>g('translate('+(44+k*70)+' 40)',rect(-7,-6,14,12,c,shadow)+p('M-10 10H10M0 6V10',c,1.4)+dot(0,0,2,c,c)))+
+    p('M44 40V10H184V40M114 40V10M25 54H15V131H67',c,1.5,'none','stroke-dasharray="4 3"')+
+    dot(15,54,3,c,c)+dot(118,98,6,chalk,shadow);
+   if(phase)art+=p('M118 98V122',hot,2)+arrow(118,123,90);
+   else art+=p('M44 55L118 98L184 55M114 57L118 98',hot,1.2,'none','stroke-dasharray="3 4"');
+  }else{
+   art=p('M59 162Q63 139 91 129L100 119L97 105Q78 109 79 97L81 90L76 85L80 79L70 75L83 56C70 22 114 6 141 15C186 23 185 72 156 95L154 119Q189 132 200 162',chalk,1.6,fill)+
+    p('M91 49Q93 24 125 23Q151 21 162 41Q179 74 148 84L135 82L136 120M78 81L90 83M99 105L116 98M88 55Q94 51 103 56M98 64L106 72',line,1.1)+
+    p('M143 69C148 55 166 59 156 76C152 86 141 87 143 69M148 73Q155 63 153 75',c,1.5)+
+    p('M83 60Q90 56 100 61Q90 65 83 60Z',c,1.2)+dot(91,60,2,c,c)+
+    repeat(4,i=>p('M'+(99+13*i)+' 45q-7 -18 9 -12t0 13q11 4 1 13',dim,1))+
+    p('M92 60L121 55L148 70M121 55L130 85V119L121 136M130 105Q108 123 90 139M130 99Q150 131 176 142',c,1.5,'none','stroke-dasharray="4 3"')+
+    dot(121,55,4,c,shadow,1.6)+dot(121,136,18,d,paper)+
+    p('M91 137H110L115 134L119 144L123 125L127 139L132 137H157',d,1.7);
+   if(!phase)art+=p('M62 49Q55 63 61 77M53 43Q44 63 53 84M178 57Q184 70 178 83M188 50Q198 71 188 91',hot,1.2);
+   else art+=dot(121,136,23,hot,'none',.8);
+  }
+ }
+ if(id==='eagnach-tramway'){
+  if(!side){
+   art=repeat(2,i=>g('translate('+(i?240:0)+' 0) scale('+(i?-1:1)+' 1)',p('M44 169L102 91M71 169L108 91M15 35L105 10M25 31V111M19 31H35M13 110H36',line,1.2)+p('M15 54L109 16M35 169L97 92',dim)))+
+    repeat(5,i=>p('M'+(98-i*10)+' '+(115+i*11)+'h'+(44+i*20),dim,2))+
+    p('M120 39L94 25L120 11L146 25ZM97 11H143',hot,1.6)+
+    rect(68,44,104,73,chalk,fill,2)+p('M59 45Q67 28 120 33Q175 28 181 45Z',chalk,1.3,paper)+
+    repeat(3,k=>rect(75+31*k,51,27,28,line,shadow,1.2))+rect(64,90,112,7,hot,'#4e402c')+
+    dot(120,93,8,hot,hot)+dot(120,93,5,chalk,paper)+dot(85,107,4,chalk,paper)+dot(155,107,4,chalk,paper)+
+    rect(63,116,114,6,chalk,paper)+rect(77,122,86,6,dim,shadow);
+   art+=p('M42 117V50',hot,1.9)+arrow(42,47,-90)+p('M198 117V50',hot,1.9)+arrow(198,phase?119:47,phase?90:-90);
+  }else{
+   const pts=[[120,15],[177,39],[63,39],[177,80],[63,80],[120,72],[177,122],[63,122],[120,117],[120,160]];
+   const route=[[0,1],[0,2],[0,5],[1,2],[1,3],[1,5],[2,4],[2,5],[3,4],[3,5],[3,6],[4,5],[4,7],[5,6],[5,7],[5,8],[6,7],[6,8],[6,9],[7,8],[7,9],[8,9]];
+   art=route.map(([a,b])=>p('M'+pts[a].join(' ')+'L'+pts[b].join(' '),line,1.1)).join('')+
+    p('M120 160V15',hot,2)+arrow(120,phase?150:136,phase?90:-90)+arrow(120,37,-90)+
+    pts.map(([x,y],i)=>dot(x,y,9,chalk,paper,1.25)+dot(x,y,5,[0,5,8,9].includes(i)?hot:line,[0,5,8,9].includes(i)?hot:fill)).join('');
+  }
+ }
+ if(id==='imperial-pawn-palace'){
+  if(!side&&!phase){
+   art=p('M6 111H76L160 72H232M6 115H76L160 76H232',line,1.5)+
+    rect(15,58,59,52,chalk,fill,1.5)+p('M12 58L17 46H72L78 58ZM20 62H68V84H20ZM35 110V90H55V110',chalk,1,paper)+
+    repeat(4,i=>p('M'+(26+12*i)+' 63V83',line))+
+    rect(162,33,62,38,chalk,fill,1.5)+p('M155 33L193 13L231 33ZM185 71V51H201V71M165 75V121H222V75',line,1.25,paper)+
+    repeat(3,i=>p('M165 '+(81+14*i)+'H222',dim))+
+    p('M43 110V148L192 112V62',hot,2.2)+arrow(120,129,-14)+arrow(192,60,-90)+
+    dot(43,110,3,hot,hot)+type(46,35,'Polder St.')+type(192,145,'High St.');
+  }else if(!side){
+   art=repeat(64,i=>rect(48+i%8*18,16+Math.floor(i/8)*18,18,18,dim,(i+Math.floor(i/8))%2?fill:'#769292',.5))+
+    rect(44,12,152,152,chalk,'none',1)+p('M74 134H110V98L147 62',hot,2,'none','stroke-dasharray="4 4"');
+   for(const [x,y,c] of [[75,133,hot],[147,61,shadow]]){
+    art+=g('translate('+x+' '+y+')',dot(0,-7,6,chalk,c,1.25)+p('M-3 -2Q-3 5 -9 7V10H9V7Q3 5 3 -2Z',chalk,1,c));
+   }
+  }else{
+   const points=[[120,37,'Kress'],[58,91,'Jack'],[182,91,'J. Palmer'],[120,139,'Junkyard']];
+   art=p('M85 159C20 152 0 66 58 32Q120 -9 182 32C240 66 220 152 155 159',dim,1.4)+
+    p('M120 37L58 91L120 139L182 91ZM58 91H182M120 37V139',line,1,'none','stroke-dasharray="3 4"')+
+    p(phase?'M120 37V139':'M58 91H182',hot,2)+ (phase?arrow(120,120,90):arrow(142,91,0))+
+    points.map(([x,y,t],i)=>{
+     const active=phase?(i===0||i===3):(i===1||i===2);
+     return '<ellipse cx="'+x+'" cy="'+y+'" rx="36" ry="15" fill="'+(active?'#443727':paper)+'" stroke="'+(active?hot:line)+'" stroke-width="1.4" '+(i===3?'stroke-dasharray="4 3"':'')+'/>'+type(x,y+4,t,active?hot:chalk,14);
+    }).join('');
+  }
+ }
+ return '<svg viewBox="0 0 240 176" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">'+ticks+art+'</svg>';
+}
+function inPlates(){return activeScene.kind==='interpretive';}
+function syncMode(){
+ const plate=inPlates(),visual=mode==='map';
+ document.body.classList.toggle('is-plate',plate);
+ document.body.classList.toggle('drawing',plate&&visual);
+ for(const id of ['scene','scene-instructions','scene-controls','legend'])$(id).hidden=plate||!visual;
+ $('plates').hidden=!plate||!visual;
+ $('map-mode').textContent=plate?'Diagram':'3D map';
+ $('map-mode').disabled=!plate&&!ctx;
+ $('map-mode').setAttribute('aria-pressed',String(visual));
+ $('list-mode').setAttribute('aria-pressed',String(!visual));
+ $('list-view').hidden=visual;
+ $('reading-back').textContent=backLabel();
+ $('close-atlas').textContent=backLabel();
+ $('search').placeholder=plate?'Story or setting':'Name or alias';
+}
+function backLabel(){return mode==='list'?'← Back to list':inPlates()?'← Back to diagram':'← Back to map';}
+function setPlateStep(x,phase){
+ const info=x.diagram;
+ $('depicted').innerHTML=plateDrawing(x.id,0,phase);
+ $('inferred').innerHTML=plateDrawing(x.id,1,phase);
+ Array.from($('moments').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===phase)));
+ $('plate-caption').textContent=info.steps[phase].caption;
+}
+function displayPlate(x){
+ const i=nodes.findIndex(n=>n.id===x.id);
+ $('story-index').textContent='Story '+(i+1)+' of '+nodes.length;
+ $('story-picker').value=x.id;
+ $('story-title').textContent=x.diagram.story;
+ $('setting-name').textContent=x.diagram.labels[0];
+ $('reading-name').textContent=x.diagram.labels[1];
+ $('moments').replaceChildren();
+ x.diagram.steps.forEach(({label},i)=>{
+  const btn=document.createElement('button');btn.type='button';btn.textContent=label;
+  btn.addEventListener('click',()=>setPlateStep(x,i));$('moments').append(btn);
+ });
+ setPlateStep(x,0);
+ $('plates').scrollTop=0;
+}
+function storyPanel(x){
+ const d=x.diagram;
+ return `<div class="tag">Inhabited Space</div><h2>${escapeHtml(x.name)}</h2>
+ <div class="panel-actions"><a class="panel-link" href="#inhabited/${encodeURIComponent(x.id)}" target="_blank" rel="noopener">Diagram link</a><a class="panel-link" href="atlas.html#${encodeURIComponent(x.id)}" data-full-entry>Full entry</a></div>
+ <p class="description">${escapeHtml(x.description)}</p>
+ <h3 class="interpret-heading">Interpretation</h3><p class="reading-text">${escapeHtml(d.reading)}</p>
+ <div class="interpret-links"><a href="${escapeHtml(d.essay)}" target="_blank" rel="noopener">Story essay</a><a href="${escapeHtml(d.guide)}" target="_blank" rel="noopener">“Go Inside”</a></div>
+ <h3>Source passages</h3>${x.citations.map(evidence).join('')}`;
+}
+function chooseStory(id){
+ if(!inPlates()||!nodeMap.has(id))return;
+ if(mode!=='map'){mode='map';syncMode();}
+ select(id);
+}
+function nextPlate(by){
+ const i=nodes.findIndex(n=>n.id===chosen);
+ chooseStory(nodes[(i+by+nodes.length)%nodes.length].id);
+}
+function diagramFocus(){
+ const target=$('plates');
+ target.focus({preventScroll:true});
+ if(matchMedia('(max-width:860px)').matches)target.scrollIntoView({block:'start'});
+}
+function initStories(){
+ const sc=register.scenes.find(sc=>sc.id==='inhabited');
+ for(const n of sc.nodes)$('story-picker').add(new Option(entries.get(n.id).diagram.story,n.id));
+ $('story-picker').addEventListener('change',e=>chooseStory(e.target.value));
+ $('previous-story').addEventListener('click',()=>nextPlate(-1));
+ $('next-story').addEventListener('click',()=>nextPlate(1));
+ $('read-story').addEventListener('click',showReading);
+ $('plates').addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT'||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();nextPlate(e.key==='ArrowRight'?1:-1);$('story-picker').focus({preventScroll:true});}
+ });
+}
 function panel(id){const x=entries.get(id);if(!x)return;chosen=id;let r=register.relationships.filter(e=>e.from===id||e.to===id);const sceneEdgeIds=new Set(activeScene.renderedRelations);r.sort((a,b)=>Number(sceneEdgeIds.has(b.id))-Number(sceneEdgeIds.has(a.id)));const condensed=id==='selkirk-system';if(condensed)r=[];const p=$('reading-panel');
  const sourceKey=c=>c.story+'\n'+c.quote;const proofs=[...new Map(r.flatMap(e=>e.evidence).map(k=>register.evidence[k]).map(c=>[sourceKey(c),c])).values()];const seen=new Set(proofs.map(sourceKey));const other=x.citations.filter(c=>!seen.has(sourceKey(c)));
- p.innerHTML=`<div class="tag">${escapeHtml(x.typeLabel||typeNames[x.type]||x.type)}</div><h2>${escapeHtml(x.name)}</h2>${x.altName?`<p class="alias">${escapeHtml(x.altName)}</p>`:''}<div class="panel-actions">${nodeMap.has(id)&&mode==='map'?'<button id="focus-place">Center here</button>':''}${nodeMap.has(id)?`<a class="panel-link" href="#${encodeURIComponent(activeScene.id)}/${encodeURIComponent(id)}" target="_blank" rel="noopener" aria-label="Open this map location in a new tab">Map link</a>`:''}<a class="panel-link" href="atlas.html#${encodeURIComponent(x.catalogueTarget||id)}" data-full-entry>Full entry</a></div><p class="description">${descriptionHtml(x.description,x.descriptionTitles)}</p><h3>Connections</h3>${condensed?'<p class="hint">Choose List to see the island-planets. The list marks Dog Robber with a question mark because Katz may mean Horse Robber.</p>':''}${connections(r,id)||(condensed?'':'<p class="hint">No connections are mapped for this entry.</p>')}${proofs.length?'<h3>Source passages</h3>'+proofs.map(evidence).join(''):''}${other.length?`<details><summary>Further passages (${other.length})</summary>${other.map(evidence).join('')}</details>`:''}`;
+ if(inPlates()&&x.diagram){displayPlate(x);p.innerHTML=storyPanel(x);}else p.innerHTML=`<div class="tag">${escapeHtml(x.typeLabel||typeNames[x.type]||x.type)}</div><h2>${escapeHtml(x.name)}</h2>${x.altName?`<p class="alias">${escapeHtml(x.altName)}</p>`:''}<div class="panel-actions">${nodeMap.has(id)&&mode==='map'?'<button id="focus-place">Center here</button>':''}${nodeMap.has(id)?`<a class="panel-link" href="#${encodeURIComponent(activeScene.id)}/${encodeURIComponent(id)}" target="_blank" rel="noopener" aria-label="Open this map location in a new tab">Map link</a>`:''}<a class="panel-link" href="atlas.html#${encodeURIComponent(x.catalogueTarget||id)}" data-full-entry>Full entry</a></div><p class="description">${descriptionHtml(x.description,x.descriptionTitles)}</p><h3>Connections</h3>${condensed?'<p class="hint">Choose List to see the island-planets. The list marks Dog Robber with a question mark because Katz may mean Horse Robber.</p>':''}${connections(r,id)||(condensed?'':'<p class="hint">No connections are mapped for this entry.</p>')}${proofs.length?'<h3>Source passages</h3>'+proofs.map(evidence).join(''):''}${other.length?`<details><summary>Further passages (${other.length})</summary>${other.map(evidence).join('')}</details>`:''}`;
  if(mode==='list')$('list-view').querySelectorAll('.list-row').forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===chosen)));
- p.scrollTop=0;p.querySelectorAll('[data-entry]').forEach(b=>b.addEventListener('click',()=>{select(b.dataset.entry);if(matchMedia('(max-width:860px)').matches)showReading();}));const fb=$('focus-place');if(fb)fb.addEventListener('click',()=>center(id));$('status').textContent=x.name+' selected. Sources are in the reading panel.';updateFinder();requestDraw();
+ p.scrollTop=0;p.querySelectorAll('[data-entry]').forEach(b=>b.addEventListener('click',()=>{select(b.dataset.entry);if(matchMedia('(max-width:860px)').matches)showReading();}));const fb=$('focus-place');if(fb)fb.addEventListener('click',()=>center(id));$('status').textContent=x.diagram?'Interpretations from “Go Inside.” Select a detail to compare the two drawings.':x.name+' selected. Sources are in the reading panel.';updateFinder();requestDraw();
 }
 function select(id,hash=true){if(!entries.has(id))return;if(!nodeMap.has(id)){const next=register.scenes.find(sc=>sc.nodes.some(n=>n.id===id));if(next)switchScene(next.id,false);}const n=nodeMap.get(id);if(n&&region!=='all'&&n.group!==region){region=n.group;$('region').value=region;regionCamera();}panel(id);if(hash){const target=encodeURIComponent(activeScene.id)+'/'+encodeURIComponent(id);try{history.replaceState(null,'','#'+target);}catch{location.hash=target;}}}
 function center(id){const n=nodeMap.get(id);if(!n)return;focus=[...n.position];zoom=2;requestDraw();}
@@ -588,10 +885,14 @@ function updateFinder(){
  const q=normalized($('search').value);
  const list=visible().filter(n=>matchName(entries.get(n.id),q,n.name)<3)
    .sort((a,b)=>matchName(entries.get(a.id),q,a.name)-matchName(entries.get(b.id),q,b.name)||a.name.localeCompare(b.name));
- $('place-list').replaceChildren();list.forEach(n=>{const li=document.createElement('li'),b=document.createElement('button');b.textContent=n.name;b.setAttribute('aria-current',String(n.id===chosen));b.addEventListener('click',()=>{select(n.id);showBrowser(false);if(matchMedia('(max-width:860px)').matches)showReading();});li.append(b);$('place-list').append(li);});$('find-count').textContent=list.length+' '+(list.length===1?'place':'places')+' in this view';}
-function renderList(){const div=$('list-view');div.replaceChildren();const h=document.createElement('h2');h.textContent=region==='all'?activeScene.subtitle:entries.get('sun-'+region).name;div.append(h);visible().sort((a,b)=>activeScene.kind==='journey'?a.order-b.order:a.name.localeCompare(b.name)).forEach(n=>{const b=document.createElement('button');b.className='list-row';b.dataset.id=n.id;b.setAttribute('aria-current',String(n.id===chosen));b.innerHTML=escapeHtml((n.order?n.order+'. ':'')+n.name)+`<small>${escapeHtml(n.kind==='sun'?'Sun':activeScene.kind==='journey'?(n.uncertain?'Disputed last leg':n.retrospective?'Retrospective mention':'Narrative episode'):entries.get(n.id).typeLabel||typeNames[entries.get(n.id).type]||'Place')}</small>`;b.addEventListener('click',()=>{select(n.id);$('reading-panel').focus();});div.append(b);});}
+ $('place-list').replaceChildren();list.forEach(n=>{const li=document.createElement('li'),b=document.createElement('button');b.textContent=inPlates()?entries.get(n.id).diagram.story:n.name;b.setAttribute('aria-current',String(n.id===chosen));b.addEventListener('click',()=>{if(inPlates()){showBrowser(false);chooseStory(n.id);diagramFocus();return;}select(n.id);showBrowser(false);if(matchMedia('(max-width:860px)').matches)showReading();});li.append(b);$('place-list').append(li);});$('find-count').textContent=list.length+' '+(inPlates()?(list.length===1?'story':'stories'):(list.length===1?'place':'places'))+' in this view';}
+function renderList(){const div=$('list-view');div.replaceChildren();const h=document.createElement('h2');h.textContent=region==='all'?activeScene.subtitle:entries.get('sun-'+region).name;div.append(h);visible().sort((a,b)=>inPlates()?0:activeScene.kind==='journey'?a.order-b.order:a.name.localeCompare(b.name)).forEach(n=>{const b=document.createElement('button');b.className='list-row';b.dataset.id=n.id;b.setAttribute('aria-current',String(n.id===chosen));b.innerHTML=inPlates()?escapeHtml(entries.get(n.id).diagram.story)+'<small>'+escapeHtml(n.name)+'</small>':escapeHtml((n.order?n.order+'. ':'')+n.name)+`<small>${escapeHtml(n.kind==='sun'?'Sun':activeScene.kind==='journey'?(n.uncertain?'Disputed last leg':n.retrospective?'Retrospective mention':'Narrative episode'):entries.get(n.id).typeLabel||typeNames[entries.get(n.id).type]||'Place')}</small>`;b.addEventListener('click',()=>{if(inPlates()){chooseStory(n.id);diagramFocus();return;}select(n.id);$('reading-panel').focus();});div.append(b);});}
 function showBrowser(on){$('browser').hidden=!on;$('browse').setAttribute('aria-expanded',String(on));if(on)$('search').focus();else $('browse').focus();}
-function view(next){mode=next;const map=next==='map';['scene','scene-note','scene-controls','legend'].forEach(id=>{const x=$(id==='scene-note'?'scene-instructions':id);x.hidden=!map;});$('list-view').hidden=map;$('map-mode').setAttribute('aria-pressed',String(map));$('list-mode').setAttribute('aria-pressed',String(!map));if(map)resize();else renderList();panel(chosen);}
+function view(next){
+ mode=next;syncMode();
+ if(mode==='map')resize();else renderList();
+ panel(chosen);
+}
 function turn(dir){if(dir==='left')yaw-=.16;if(dir==='right')yaw+=.16;if(dir==='up')pitch+=.12;if(dir==='down')pitch-=.12;pitch=Math.max(-1.35,Math.min(1.35,pitch));requestDraw();}
 function point(e){const b=canvas.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top};}
 function pick(id){select(id);if(matchMedia('(max-width:860px)').matches)showReading();}
@@ -609,15 +910,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('browser').hidde
 
 function switchScene(id,choose=true){
  const next=register.scenes.find(sc=>sc.id===id);if(!next)return;
- activeScene=next;nodes=next.nodes;nodeMap=new Map(nodes.map(n=>[n.id,n]));edges=register.relationships.filter(e=>next.renderedRelations.includes(e.id));
+ const changing=inPlates()!==(next.kind==='interpretive');
+ if(changing)mode=next.kind==='interpretive'||ctx?'map':'list';
+ if(!$('browser').hidden){$('browser').hidden=true;$('browse').setAttribute('aria-expanded','false');}
+ $('help').hidden=true;$('help-toggle').setAttribute('aria-expanded','false');closeOptions();
+ activeScene=next;syncMode();nodes=next.nodes;nodeMap=new Map(nodes.map(n=>[n.id,n]));edges=register.relationships.filter(e=>next.renderedRelations.includes(e.id));
  region='all';$('search').value='';$('scene-select').value=id;$('region').replaceChildren(new Option('Whole scene','all'));Object.entries(next.groups).forEach(([k,v])=>$('region').add(new Option(v,k)));$('region-label').hidden=Object.keys(next.groups).length===0;
  $('scene-subtitle').innerHTML=descriptionHtml(next.subtitle);$('scene-caption').innerHTML=descriptionHtml(next.caption);$('scene-instructions').textContent=next.kind==='journey'?'Arrows follow the order of the narrative. Select a place to read about it.':next.enclosures?'Drag to turn. Select a frame or place to read about it.':'Drag to turn. Select a place to read about it.';
  $('legend').innerHTML=({journey:'<span>→ Narrative order</span><span>┄ Reversal</span><span>··· Disputed</span>',nested:'<span>□ Containment</span><span>◇ Realm</span><span>■ City</span>',interior:'<span>┄ Attributed connection</span><span>→ Entrance</span>'})[next.kind]||'<span><i class="swatch"></i>Sun</span><span><i class="swatch world"></i>World</span><span><i class="swatch moon"></i>Moon or pair</span>';
+ if(inPlates()){projected=[];labelBoxes=[];lineHits=[];renderList();if(choose)select(next.defaultEntry);return;}
  canvas.setAttribute('aria-label','Rotatable schematic: '+next.subtitle+'. Use Find in this scene or List for entries in this scene.');reset();resize();if(choose)select(next.defaultEntry);
 }
-register.scenes.forEach(sc=>$('scene-select').add(new Option(sc.name,sc.id)));$('scene-select').addEventListener('change',()=>switchScene($('scene-select').value));
-function fromHash(){let parts;try{parts=location.hash.slice(1).split('/').map(decodeURIComponent);}catch{return;}const id=parts.length===2?parts[1]:parts[0];if(!entries.has(id))return;if(parts.length===2&&register.scenes.some(sc=>sc.id===parts[0]))switchScene(parts[0],false);select(id,false);}
-window.addEventListener('hashchange',fromHash);new ResizeObserver(resize).observe($('map-area'));switchScene(register.defaultScene,false);panel(activeScene.defaultEntry);fromHash();resize();if(!ctx){view('list');$('map-mode').disabled=true;$('status').textContent='The 3D view cannot be drawn in this browser. Use the list and the reading panel.';}
+initStories();register.scenes.forEach(sc=>$('scene-select').add(new Option(sc.name,sc.id)));$('scene-select').addEventListener('change',()=>switchScene($('scene-select').value));
+function fromHash(){if(location.hash==='#inhabited'){switchScene('inhabited');return;}let parts;try{parts=location.hash.slice(1).split('/').map(decodeURIComponent);}catch{return;}const id=parts.length===2?parts[1]:parts[0];if(!entries.has(id))return;if(parts.length===2&&register.scenes.some(sc=>sc.id===parts[0]))switchScene(parts[0],false);select(id,false);}
+window.addEventListener('hashchange',fromHash);new ResizeObserver(resize).observe($('map-area'));switchScene(register.defaultScene,false);panel(activeScene.defaultEntry);fromHash();resize();if(!ctx&&!inPlates()){view('list');$('map-mode').disabled=true;$('status').textContent='The 3D view cannot be drawn in this browser. Use the list and the reading panel.';}
 
 
 function showReading(){
@@ -631,7 +937,7 @@ function showReading(){
 }
 function closeReading(){
  document.body.classList.remove('reading-open');clearReadingInert();
- const target=mode==='list'?$('list-mode'):$('scene');
+ const target=mode==='list'?$('list-mode'):inPlates()?$('plates'):$('scene');
  if(matchMedia('(max-width:860px)').matches)target.scrollIntoView({block:'start',behavior:'auto'});
  target.focus({preventScroll:true});
 }
@@ -643,7 +949,7 @@ $('reading-back').addEventListener('click',closeReading);
 $('read-selection').addEventListener('click',showReading);
 document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();showReading();});
 ['place-list','list-view'].forEach(id=>$(id).addEventListener('click',e=>{
- if(e.target.closest('button'))showReading();
+ if(!inPlates()&&e.target.closest('button'))showReading();
 }));
 $('reading-panel').addEventListener('click',e=>{
  if(e.target.closest('#focus-place'))closeReading();
@@ -662,7 +968,7 @@ $('reading-panel').addEventListener('click',e=>{
 function openAtlas(options={}){
  atlasTrigger=document.activeElement;
 
- const url=new URL('atlas.html',location.href);url.searchParams.set('v','20261221-2');
+ const url=new URL('atlas.html',location.href);url.searchParams.set('v','20261221-3');
  if(options.search)url.searchParams.set('q',options.search);
  if(options.entry&&entries.has(options.entry))url.hash=entries.get(options.entry).catalogueTarget||options.entry;
  const frame=$('atlas-frame');
@@ -676,14 +982,18 @@ function openAtlas(options={}){
 $('open-atlas').addEventListener('click',()=>openAtlas());
 $('search-full-atlas').addEventListener('click',()=>openAtlas({search:$('search').value}));
 window.addEventListener('message',event=>{
- if(event.source!==$('atlas-frame').contentWindow||event.data?.type!=='atlas-entry'||!entries.has(event.data.id))return;
- const url=new URL('atlas.html',location.href);url.searchParams.set('v','20261221-2');url.hash=event.data.id;$('atlas-window').href=url.href;
+ if(event.source!==$('atlas-frame').contentWindow||!entries.has(event.data?.id))return;
+ if(event.data.type==='show-diagram'&&entries.get(event.data.id)?.diagram&&$('atlas-dialog').open){
+  switchScene('inhabited',false);chooseStory(event.data.id);atlasTrigger=$('plates');$('atlas-dialog').close();return;
+ }
+ if(event.data.type!=='atlas-entry')return;
+ const url=new URL('atlas.html',location.href);url.searchParams.set('v','20261221-3');url.hash=event.data.id;$('atlas-window').href=url.href;
 });
 $('close-atlas').addEventListener('click',()=>$('atlas-dialog').close());
 $('atlas-dialog').addEventListener('close',()=>{
  document.body.classList.remove('atlas-open');
  const back=atlasTrigger?.isConnected?atlasTrigger:$('open-atlas');
- requestAnimationFrame(()=>{back.focus({preventScroll:true});if(matchMedia('(max-width:860px)').matches)back.scrollIntoView({block:'center'});});
+ requestAnimationFrame(()=>{if(back===$('plates')){diagramFocus();return;}back.focus({preventScroll:true});if(matchMedia('(max-width:860px)').matches)back.scrollIntoView({block:'center'});});
  resize();
 });
 

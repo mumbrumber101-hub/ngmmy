@@ -16,6 +16,16 @@ let cases=0;
 for(const [w,h] of [[278,504],[320,360],[390,440],[726,520],[679,574],[980,720]]){
  width=w;height=h;globalThis.mapHeight=h;
  for(const sc of register.scenes){
+  if(sc.kind==='interpretive'){
+   for(const node of sc.nodes){
+    const x=entries.get(node.id);
+    for(let i=0;i<x.diagram.steps.length;i++){
+     const a=plateDrawing(x.id,0,i),b=plateDrawing(x.id,1,i);
+     assert(a!==b&&Math.min(a.length,b.length)>650&&!/undefined|NaN/.test(a+b),'missing drawing '+x.id);
+    }
+   }
+   continue;
+  }
   activeScene=sc;nodes=sc.nodes;edges=register.relationships.filter(e=>sc.renderedRelations.includes(e.id));
   yaw=sc.home.yaw;pitch=sc.home.pitch;zoom=sc.home.zoom;
   fitMap();
