@@ -7,7 +7,7 @@ const context={document:{createElement:()=>({setAttribute(){}})},console};vm.cre
 vm.runInContext(data+'\n'+scripts.slice(0,scripts.indexOf("document.addEventListener('DOMContentLoaded'")),context);
 console.log(vm.runInContext(`(()=>{
  const assert=(c,m)=>{if(!c)throw Error(m)};const errors=[];
- assert(locations.length===163,'count');assert(new Set(locations.map(x=>x.id)).size===163,'id uniqueness');
+ assert(locations.length===175,'count');assert(new Set(locations.map(x=>x.id)).size===175,'id uniqueness');
  for(const e of register.entities){assert(e.citations.length>0,e.id+' lacks evidence');assert(byId.has(e.catalogueTarget||e.id),e.id+' no destination');}
  for(const e of locations){assert(systems[e.system],e.id+' invalid system');if(e.subsystem)assert(systems[e.system].subsystems[e.subsystem],e.id+' invalid subsystem');for(const id of e.related||[])assert(byId.has(id),e.id+' bad related '+id);}
  for(const id of ['cercyon-belt','clashing-rocks'])assert(matches(byId.get(id),{type:'asteroid',work:'all',system:'all',search:''}),id+' filter');
@@ -20,6 +20,53 @@ console.log(vm.runInContext(`(()=>{
  for(const id of ['salamanca','phantasmopolis','sun-proxima','selkirk-yellow-dog']){assert(byId.has(id),id+' missing');assert(card(byId.get(id)).innerHTML,id+' cannot render');}
  assert(card(byId.get('selkirk-planets')).innerHTML.includes('<details class="related">'),'large related list not collapsed');
  for(const x of locations)for(const c of x.citations)assert(!/file p|supplied|Dark Shine Edit/i.test(sourceDetails(c)),'private locator');
+ const allCitations=locations.flatMap(x=>x.citations);
+ const works=[...new Set(allCitations.map(c=>c.story))];
+ const counts=new Map();
+ for(const work of works){
+  const included=locations.filter(x=>matches(x,{work,search:'',system:'all',type:'all'}));
+  counts.set(work,new Set(included.map(x=>x.id)));
+  for(const x of included){
+   const refs=x.citations.filter(c=>c.story===work);
+   const html=card(x,work).innerHTML;
+   assert(refs.length>0 && (html.match(/<figure class="citation">/g)||[]).length===refs.length,'wrong citation count for '+work+' / '+x.name);
+   for(const c of refs)assert(html.includes('<blockquote>'+esc(c.quote)+'</blockquote>'),work+' / '+x.name+' missing text');
+  }
+ }
+ for(const [work,ids] of Object.entries({
+  'Hands of the Man':'astrobe pudibundia bellota ganymede hokey-planet',
+  'Primary Education of the Camiroi':'camiroi dahae earth kentauron-mikron astrobe',
+  'Quiz Ship Loose':'dahae paleder-world sun-proxima camiroi kentauron-mikron astrobe',
+  'Annals of Klepsis':'earth sun-sol sun-proxima sun-alpha sun-beta particular-universe',
+  'Six Leagues from Lop':'earth earth-moon mercury venus jupiter saturn saturn-moons jupiter-moons',
+  'Aurelia':'klepsis','Iron Tongue of Midnight':'venus venus-noga prime-world woomago earth'
+ }))for(const id of ids.split(' '))assert(counts.get(work).has(id),work+' missing '+id);
+ for(const c of Object.values(register.evidence)){
+  assert(allCitations.some(a=>a.story===c.story && a.quote.includes(c.quote)),c.story+' map passage missing from index: '+c.locator);
+ }
+ // Check each work against names and variants attested in its passages.
+ // A generic "world" and an unnamed trader planet are context-dependent.
+ const words=s=>' '+normalize(s).replace(/[^a-z0-9]+/g,' ').trim()+' ';
+ const corpus=new Map(works.map(work=>[work,words(allCitations.filter(c=>c.story===work).map(c=>c.quote).join(' zzz '))]));
+ for(const x of locations){
+  if(x.id==='world'||x.id==='trader-planet-unspecified'||x.id.startsWith('selkirk-'))continue;
+  const labels=[x.name,...(x.altName||'').split(' / '),...(x.searchNames||[])].filter(Boolean);
+  for(const [work,corpusText] of corpus){
+   if(counts.get(work).has(x.id))continue;
+   let text=corpusText;
+   if(x.id==='earth')text=text.replaceAll(' earth type ',' ');
+   if(x.id==='sun-proxima')text=text.replaceAll(' nebula proxima ',' ');
+   if(x.id==='yellow-dog' && work==='The Forty-Seventh Island')continue;
+   for(const n of labels){
+    if((x.id==='earth-moon' && ['Moon','The Moon'].includes(n))||n==='The World')continue;
+    assert(!text.includes(words(n)),work+' has an unindexed reference to '+n);
+   }
+  }
+ }
+ assert(!counts.get('Bubbles When They Burst').has('sun-proxima'),'Nebula Proxima is not identified with the sun');
+ assert(counts.get('The Forty-Seventh Island').has('selkirk-yellow-dog')&&!counts.get('The Forty-Seventh Island').has('yellow-dog'),'two Yellow Dogs were conflated');
+ assert(!matches(byId.get('earth'),{work:'Annals of Klepsis',type:'all',system:'all',search:'weather domes'}),'unrelated text');
+ console.log({works:works.length,associations:[...counts.values()].reduce((n,v)=>n+v.size,0),mapSources:Object.keys(register.evidence).length});
  return {entities:register.entities.length,entries:locations.length,citations:locations.reduce((a,e)=>a+e.citations.length,0)};
 })()`,context));
 
@@ -32,5 +79,7 @@ for(const [name,html] of [['index',index],['atlas',atlas]]){
 }
 assert(!scripts.includes("querySelector('details')"),'generic details lookup conflicts with related places');
 assert(index.includes('href="atlas.html#${encodeURIComponent(x.catalogueTarget||id)}"'),'map lacks correct catalogue link');
+assert(index.includes('nodeMap.has(id)?`<a class="panel-link"'), 'unmapped entries should not offer map links');
+assert(!scripts.slice(scripts.indexOf("function revealHash()"),scripts.indexOf("document.addEventListener('DOMContentLoaded'")).includes("scrollIntoView("),'browse controls must not scroll with the article');
 console.log('Both scripts parse, shared data loads first, cross-view links valid.');
 

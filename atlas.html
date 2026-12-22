@@ -12,7 +12,8 @@
 
 /* A bounded reader with its own scrolling entries and reachable filters. */
 @media screen{
- html{height:100%;overflow:hidden}
+ html{height:100%;overflow:hidden;overflow:clip;scroll-padding-top:0}
+ body#top{overflow:hidden;overflow:clip}
  body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;font-size:19px;line-height:1.55}
  .masthead{flex:none;padding:1rem 1.5rem}
  .masthead-inner{max-width:1400px}
@@ -25,7 +26,7 @@
  .filter-field{margin-bottom:.7rem}
  .label{font-size:.72rem;margin-bottom:.25rem}
  input,select{font-size:16px;padding:.5rem}
- .content{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 .8rem 1.5rem 0;scroll-padding-top:.75rem}
+ .content{position:relative;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 .8rem 1.5rem 0;scroll-padding-top:.75rem}
  .toolbar{position:sticky;top:0;z-index:1;background:var(--paper);padding:0 0 .6rem;gap:.5rem}
  .results{font-size:.75rem}
  .alphabet{margin:.6rem 0 .8rem;gap:0}
@@ -91,6 +92,7 @@
  .sidebar{top:auto;align-self:stretch;min-height:44px;height:auto;margin:0;z-index:3}
  .sidebar #browse-toggle{min-height:44px;width:100%;margin:0;line-height:1.3}
  .sidebar #browse-body{z-index:5;max-height:calc(100dvh - 108px);padding:12px;display:grid;background:var(--paper);left:0;right:0;top:calc(100% + 6px);border:1px solid var(--line);box-shadow:0 8px 25px #20261f24}
+ body:not(.embedded) .sidebar #browse-body{max-height:calc(100dvh - 150px)}
  .content{min-height:0;overflow-y:auto;overflow-x:hidden}
  .toolbar{gap:.4rem;padding:0 0 .55rem;align-items:center}
  .entry .citation{margin-inline:0 5vw;padding-left:calc(5vw - 3px)}
@@ -124,8 +126,8 @@
 <div class="content"><div class="toolbar"><p class="results" id="results" role="status" aria-live="polite" aria-atomic="true"></p><button id="all-citations">Open citations</button></div><nav class="alphabet" id="alphabet" aria-label="Jump to a section"></nav><details class="source-note" id="sources"><summary>Sources and classifications</summary>
                 <p>The stellar assignments follow Butler’s catalogue in “World Abounding”: one world around Sol, four around Proxima, six around Alpha, and six around Beta. The catalogue admits only habitable worlds within limits of size and distance.</p>
                 <p>Classifications sometimes differ between works. Aranea is both the Spider Planet and the Spider Asteroid; Proavitus is a big asteroid included among the Alpha worlds. Tarshish is an aspect of Klepsis. Some entries cover a group of bodies.</p>
-                <p>References give the edition and printed page where these could be verified. Other references identify the chapter, section, or scene. The index lists names and aliases first, followed by mentions in descriptions and quotations.</p></details><div id="entries" tabindex="-1"></div><div class="empty" id="empty" hidden><h2>No entries found</h2><p>Try another spelling or clear the filters.</p><button id="empty-reset">Clear filters</button></div><noscript><p class="noscript">This atlas needs JavaScript to display its entries and source quotations.</p></noscript></div></main>
-<footer><span>An annotated atlas of Lafferty’s fiction</span><a href="#top">Back to top</a></footer><script src="atlas-data.js?v=20261221-1"></script>
+                <p>References give the edition and printed page where these could be verified. Other references identify the chapter, section, or scene. The index lists names and aliases first, followed by mentions in descriptions and quotations. Choose a work to limit the citations to that work. The maps show selected places from the index.</p></details><div id="entries" tabindex="-1"></div><div class="empty" id="empty" hidden><h2>No entries found</h2><p>Try another spelling or clear the filters.</p><button id="empty-reset">Clear filters</button></div><noscript><p class="noscript">This atlas needs JavaScript to display its entries and source quotations.</p></noscript></div></main>
+<footer><span>An annotated atlas of Lafferty’s fiction</span><a href="#top">Back to top</a></footer><script src="atlas-data.js?v=20261221-2"></script>
 <script>
 const locations = register.entities.filter(x=>!x.catalogueTarget);
 const systems = {
@@ -194,25 +196,28 @@ function descriptionHtml(text,extraTitles=[]){
  return out+esc(text.slice(last));
 }
 
-const searchText=new Map(locations.map(x=>[x.id,normalize([x.description,...x.citations.map(c=>[c.story,c.quote,c.speaker,c.note].join(' '))].join(' '))]));
-function rank(x,q){
+const citationText=new Map(locations.flatMap(x=>x.citations.map(c=>[c,normalize([c.story,c.quote,c.speaker,c.note].join(' '))])));
+const descriptionText=new Map(locations.map(x=>[x.id,normalize(x.description)]));
+function rank(x,q,work='all'){
  const name=matchName(x,q);
- return name<3?name:searchText.get(x.id).includes(q)?3:4;
+ if(name<3)return name;
+ return descriptionText.get(x.id).includes(q)||x.citations.some(c=>(work==='all'||c.story===work)&&citationText.get(c).includes(q))?3:4;
 }
 function matches(x,f){
  return (f.type==='all'||(x.types||[x.type]).includes(f.type))&&
   (f.work==='all'||x.citations.some(c=>c.story===f.work))&&
-  (f.system==='all'||x.system===f.system)&&rank(x,normalize(f.search))<4;
+  (f.system==='all'||x.system===f.system)&&rank(x,normalize(f.search),f.work)<4;
 }
 function current(){return {search:el('search').value,type:el('type-filter').value,work:el('story-filter').value,system:el('system-filter').value};}
-function card(x){
+function card(x,work='all'){
+ const citations=work==='all'?x.citations:x.citations.filter(c=>c.story===work);
  const node=document.createElement('article');node.className='entry';node.id=x.id;node.tabIndex=-1;node.setAttribute('aria-labelledby','heading-'+x.id);
  const related=(x.related||[]).filter(id=>byId.has(id));
  node.innerHTML=`<div class="entry-heading"><h3 id="heading-${x.id}"><a href="#${x.id}">${esc(x.name)}</a></h3><a class="permalink" href="#${x.id}" aria-label="Direct link to ${esc(x.name)}">Link</a></div>
  <span class="entry-type">${esc(x.typeLabel||types[x.type])}${x.subsystem?' · '+esc(systems[x.system].subsystems[x.subsystem]):''}</span>
  ${x.altName?`<p class="alias">${esc(x.altName)}</p>`:''}<p class="description">${descriptionHtml(x.description,x.descriptionTitles)}</p>
  ${related.length>8?`<details class="related"><summary>${esc(x.relatedLabel||related.length+' related places')}</summary><ul>${related.map(id=>`<li><a href="#${id}">${esc(byId.get(id).name)}</a></li>`).join('')}</ul></details>`:related.length?`<p class="related">See also: ${related.map(id=>`<a href="#${id}">${esc(byId.get(id).name)}</a>`).join('; ')}.</p>`:''}
- <details class="citations"><summary>${x.citations.length} ${x.citations.length===1?'citation':'citations'}<span class="visually-hidden"> for ${esc(x.name)}</span></summary>${x.citations.map(c=>`<figure class="citation"><blockquote>${esc(c.quote)}</blockquote><figcaption>${title(c.story)}${sourceDetails(c)?`<p>${formatSource(c,esc)}</p>`:''}${c.speaker?`<p>${esc(c.speaker)}</p>`:''}${c.note?`<p>${esc(c.note)}</p>`:''}</figcaption></figure>`).join('')}</details>`;
+ <details class="citations"><summary>${citations.length} ${citations.length===1?'citation':'citations'}<span class="visually-hidden"> for ${esc(x.name)}</span></summary>${citations.map(c=>`<figure class="citation"><blockquote>${esc(c.quote)}</blockquote><figcaption>${title(c.story)}${sourceDetails(c)?`<p>${formatSource(c,esc)}</p>`:''}${c.speaker?`<p>${esc(c.speaker)}</p>`:''}${c.note?`<p>${esc(c.note)}</p>`:''}</figcaption></figure>`).join('')}</details>`;
  return node;
 }
 function groups(items,order){
@@ -222,15 +227,15 @@ function groups(items,order){
 function render(){
  const opened=new Set([...document.querySelectorAll('.entry')].filter(x=>x.querySelector('.citations').open).map(x=>x.id));
  const filter=current(),q=normalize(filter.search);
- const items=locations.filter(x=>matches(x,filter)).sort((a,b)=>rank(a,q)-rank(b,q)||a.name.localeCompare(b.name,'en',{sensitivity:'base'}));
+ const items=locations.filter(x=>matches(x,filter)).sort((a,b)=>rank(a,q,filter.work)-rank(b,q,filter.work)||a.name.localeCompare(b.name,'en',{sensitivity:'base'}));
  const root=el('entries');root.replaceChildren();el('alphabet').replaceChildren();
  const gs=q?
-  [{key:'matches',name:'Names and aliases',items:items.filter(x=>rank(x,q)<3)},
-   {key:'mentions',name:'Other mentions',items:items.filter(x=>rank(x,q)===3)}].filter(group=>group.items.length):
+  [{key:'matches',name:'Names and aliases',items:items.filter(x=>rank(x,q,filter.work)<3)},
+   {key:'mentions',name:'Other mentions',items:items.filter(x=>rank(x,q,filter.work)===3)}].filter(group=>group.items.length):
    groups(items,el('order').value);
  el('alphabet').hidden=!!q;
  el('order').disabled=!!q;
- gs.forEach(g=>{const section=document.createElement('section');section.setAttribute('aria-labelledby',g.key);const h=document.createElement('h2');h.className='section-heading';h.id=g.key;h.textContent=g.name;section.append(h);if(g.desc){const p=document.createElement('p');p.className='section-desc';p.textContent=g.desc;section.append(p);}g.items.forEach(x=>{const node=card(x);node.querySelector('.citations').open=opened.has(x.id);section.append(node);});root.append(section);const a=document.createElement('a');a.href='#'+g.key;a.textContent=g.name;el('alphabet').append(a);});
+ gs.forEach(g=>{const section=document.createElement('section');section.setAttribute('aria-labelledby',g.key);const h=document.createElement('h2');h.className='section-heading';h.id=g.key;h.textContent=g.name;section.append(h);if(g.desc){const p=document.createElement('p');p.className='section-desc';p.textContent=g.desc;section.append(p);}g.items.forEach(x=>{const node=card(x,filter.work);node.querySelector('.citations').open=opened.has(x.id);section.append(node);});root.append(section);const a=document.createElement('a');a.href='#'+g.key;a.textContent=g.name;el('alphabet').append(a);});
  el('results').textContent=items.length===locations.length?`${locations.length} entries`:`${items.length} of ${locations.length} entries`;
  document.querySelector('.content').scrollTop=0;el('sources').hidden=!!q;
  el('empty').hidden=items.length!==0;el('all-citations').disabled=items.length===0;el('all-citations').textContent=items.length&&items.every(x=>opened.has(x.id))?'Close citations':'Open citations';
@@ -238,7 +243,24 @@ function render(){
 function reset(){el('search').value='';['type-filter','story-filter','system-filter'].forEach(id=>el(id).value='all');render();}
 function closeBrowse(){if(matchMedia('(max-width:900px)').matches){el('browse-body').hidden=true;el('browse-toggle').setAttribute('aria-expanded','false');}}
 function notifyEntry(id){if(byId.has(id)&&parent!==window)parent.postMessage({type:'atlas-entry',id},'*');}
-function revealHash(){let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}if(!id)return;if(id==='sources'){el('sources').hidden=false;el('sources').open=true;}const mapped=register.entities.find(x=>x.id===id)?.catalogueTarget;if(mapped){location.replace('#'+mapped);return;}if(byId.has(id)&&!document.getElementById(id))reset();const target=document.getElementById(id);if(target){closeBrowse();target.scrollIntoView({block:'start'});if(byId.has(id)){target.focus({preventScroll:true});notifyEntry(id);}}}
+function revealHash(){
+ let id;
+ try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
+ if(!id)return;
+ if(id==='sources'){el('sources').hidden=false;el('sources').open=true;}
+ const mapped=register.entities.find(x=>x.id===id)?.catalogueTarget;
+ if(mapped){location.replace('#'+mapped);return;}
+ if(byId.has(id)&&!el(id))reset();
+ const pane=document.querySelector('.content'),target=el(id);
+ if(!target||!pane.contains(target))return;
+ closeBrowse();
+ // Fragment jumps must leave the browse control and the article pane in place.
+ const toolbar=pane.querySelector('.toolbar');
+ const inset=getComputedStyle(toolbar).position==='sticky'?toolbar.offsetHeight+8:8;
+ pane.scrollTop+=target.getBoundingClientRect().top-pane.getBoundingClientRect().top-inset;
+ if(byId.has(id)){target.focus({preventScroll:true});notifyEntry(id);}
+ else if(id==='sources')target.querySelector('summary').focus({preventScroll:true});
+}
 document.addEventListener('DOMContentLoaded',()=>{
  const works=[...new Set(locations.flatMap(x=>x.citations.map(c=>c.story)))].sort();
  works.forEach(w=>el('story-filter').add(new Option(w,w)));
@@ -246,7 +268,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  [...locations].sort((a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'})).forEach(x=>el('jump').add(new Option(x.name,x.id)));
  ['type-filter','story-filter','system-filter','order'].forEach(id=>el(id).addEventListener('change',render));
  el('search').addEventListener('input',render);
- el('search').addEventListener('keydown',e=>{if(e.key==='Enter'){closeBrowse();el('entries').focus({preventScroll:true});}});el('reset').addEventListener('click',reset);el('empty-reset').addEventListener('click',()=>{reset();el('search').focus();});
+ el('search').addEventListener('keydown',e=>{if(e.key==='Enter'){closeBrowse();el('entries').focus({preventScroll:true});}});el('reset').addEventListener('click',reset);el('empty-reset').addEventListener('click',()=>{reset();if(mq.matches){el('browse-body').hidden=false;el('browse-toggle').setAttribute('aria-expanded','true');}el('search').focus();});
  el('jump').addEventListener('change',()=>{if(el('jump').value){location.hash=el('jump').value;revealHash();el('jump').value='';}});
  el('all-citations').addEventListener('click',()=>{const ds=[...document.querySelectorAll('.citations')];const open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);el('all-citations').textContent=open?'Close citations':'Open citations';});
  document.addEventListener('toggle',e=>{if(e.target.classList?.contains('citations'))el('all-citations').textContent=[...document.querySelectorAll('.citations')].every(d=>d.open)?'Close citations':'Open citations';},true);
@@ -254,11 +276,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  el('browse-toggle').addEventListener('click',()=>{const open=el('browse-body').hidden;el('browse-body').hidden=!open;el('browse-toggle').setAttribute('aria-expanded',String(open));});
  window.addEventListener('hashchange',revealHash);document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash)revealHash();});
  let printState=[];window.addEventListener('beforeprint',()=>{printState=[...document.querySelectorAll('.citations')].map(d=>[d,d.open]);printState.forEach(([d])=>d.open=true);});window.addEventListener('afterprint',()=>printState.forEach(([d,open])=>d.open=open));
- document.addEventListener('click',e=>{if(!e.target.closest('.sidebar'))closeBrowse();});
+ document.addEventListener('click',e=>{if(!e.target.closest('.sidebar')&&e.target!==el('empty-reset'))closeBrowse();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!el('browse-body').hidden&&mq.matches){closeBrowse();el('browse-toggle').focus();}});
  el('reset').addEventListener('click',closeBrowse);
  const params=new URLSearchParams(location.search);el('search').value=params.get('q')||'';
  render();revealHash();
+ if(location.hash)document.fonts.ready.then(revealHash);
 });
 
 </script></body></html>

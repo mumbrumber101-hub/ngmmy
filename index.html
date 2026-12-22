@@ -193,7 +193,11 @@ body.embedded .header-actions .window-link{font-size:12px}
  .panel .description{margin:.65rem 0}
  .panel .relation-label{margin:0}
  .panel .relation{margin:.65rem 0}
- .relation button{min-height:40px}
+ .relation-items{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+ .relation-items>div{min-width:0;max-width:100%}
+ .relation-items .hint{margin:.4rem 0}
+ .relation button{min-height:44px;margin:0;max-width:100%}
+ .panel .relation-label{font-size:13px}
  .panel .source-link{color:var(--link);border:none;padding:0;text-decoration:underline;text-underline-offset:.2em}
  .relation button,.panel .source-link{overflow-wrap:anywhere}
  .browser,.list-view,.panel{scrollbar-width:thin;scrollbar-color:#82938e var(--paper)}
@@ -280,7 +284,7 @@ body.embedded .header-actions .window-link{font-size:12px}
 <div class="toolbar" aria-label="Map controls"><label>Scene <select id="scene-select"></select></label><button id="browse" aria-expanded="false" aria-controls="browser" aria-label="Find in this scene">Find<span class="long-label"> in this scene</span></button><div class="view-switch" role="group" aria-label="View"><button id="map-mode" aria-pressed="true">3D map</button><button id="list-mode" aria-pressed="false">List</button></div><button class="options-toggle" id="options-toggle" aria-expanded="false" aria-controls="map-options">Options</button><div class="map-options" id="map-options"><label id="region-label">Region <select id="region"><option value="all">Whole scene</option><option value="sol">Sol</option><option value="proxima">Proxima</option><option value="alpha">Alpha</option><option value="beta">Beta</option></select></label><button id="reset">Reset view</button><button id="help-toggle" aria-expanded="false" aria-controls="help">How to explore</button></div></div>
 <section class="help" id="help" hidden aria-label="How to explore"><button class="help-close" id="close-help">Close help</button><p>Drag to turn the scene. Pinch or use the zoom buttons to move closer. Select a world or a connecting line to read its sources. Use Find in this scene or List to choose an entry by name.</p><p>Keyboard: focus the map, then use the arrow keys to turn, + or − to zoom, Home to reset, and [ or ] to move between places. Enter opens the selected place in the reading panel.</p><p>The five scenes show Butler’s catalogue, the island-planets of Selkirk, the voyage of <cite>Space Chantey</cite>, the enclosed worlds, and Aeaea’s shared underground. In the catalogue, lines join each world to its sun and each moon to its world. In the voyage, arrows follow the order of the narrative; the dashed arrow marks the return through reversed time, and the dotted arrow Roadstrum’s disputed report of a last leg by way of Mars. In the enclosed worlds, frames show the model in Barnaby’s study with its city, and the realm inside Toby’s bullet. Sizes and positions are schematic.</p></section>
 <main class="workspace"><div class="map-area" id="map-area"><canvas id="scene" tabindex="0" role="img" aria-label="Rotatable schematic of Sol and the Centauri suns. Use Find in this scene or List for entries in this scene." aria-describedby="scene-instructions"></canvas><p class="scene-note" id="scene-instructions">Drag to turn. Select a place to read about it.</p><div class="scene-controls" id="scene-controls"><button data-turn="left" aria-label="Turn left">←</button><button data-turn="right" aria-label="Turn right">→</button><button data-turn="up" aria-label="Tilt up">↑</button><button data-turn="down" aria-label="Tilt down">↓</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="read-selection">Read selection</button></div><div class="legend" id="legend"><span><i class="swatch"></i>Sun</span><span><i class="swatch world"></i>Catalogue world</span><span><i class="swatch moon"></i>Moon or pair</span></div><div class="list-view" id="list-view" hidden></div><aside class="browser" id="browser" hidden aria-label="Find in this scene"><button class="close" id="close-browser" aria-label="Close place finder">×</button><label for="search">Find in this scene</label><input id="search" type="search" placeholder="Name or alias" autocomplete="off"><p class="counts" id="find-count"></p><button id="search-full-atlas">Search all entries</button><ul id="place-list"></ul></aside></div><div class="reading-header"><button class="reading-back" id="reading-back" aria-controls="reading-panel">← Back to map</button><span>Selected place</span></div><aside class="panel" id="reading-panel" tabindex="-1" aria-label="Selected place and sources"></aside></main>
-<div class="status" id="status" role="status" aria-live="polite"></div><dialog class="atlas-dialog" id="atlas-dialog" aria-label="Celestial Atlas"><div class="atlas-bar"><button id="close-atlas" autofocus>← Back to map</button><h2>Celestial Atlas</h2><a class="window-link" id="atlas-window" href="https://mumbrumber101-hub.github.io/ngmmy/atlas.html" target="_blank" rel="noopener" aria-label="Open atlas in a full browser window">Full window <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2h5v5M14 2 7 9M6 3H2v11h11v-4"/></svg></a></div><iframe class="atlas-frame" id="atlas-frame" title="Celestial Atlas of R. A. Lafferty" sandbox="allow-scripts"></iframe></dialog><noscript><p class="help">This map requires JavaScript.</p></noscript><script src="atlas-data.js?v=20261221-1"></script>
+<div class="status" id="status" role="status" aria-live="polite"></div><dialog class="atlas-dialog" id="atlas-dialog" aria-label="Celestial Atlas"><div class="atlas-bar"><button id="close-atlas" autofocus>← Back to map</button><h2>Celestial Atlas</h2><a class="window-link" id="atlas-window" href="https://mumbrumber101-hub.github.io/ngmmy/atlas.html" target="_blank" rel="noopener" aria-label="Open atlas in a full browser window">Full window <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2h5v5M14 2 7 9M6 3H2v11h11v-4"/></svg></a></div><iframe class="atlas-frame" id="atlas-frame" title="Celestial Atlas of R. A. Lafferty" sandbox="allow-scripts"></iframe></dialog><noscript><p class="help">This map requires JavaScript.</p></noscript><script src="atlas-data.js?v=20261221-2"></script>
 <script>
 
 
@@ -297,7 +301,33 @@ let edges=register.relationships.filter(e=>activeScene.renderedRelations.include
 const palette={sol:'#eed4a2',proxima:'#eab79b',alpha:'#aacbde',beta:'#bcc9a4',selkirk:'#d9c496',chantey:'#b6ccd8',wooly:'#d5c396',mocking:'#adc6d6',interior:'#a8c9bc'};
 const typeNames={planet:'Planet',asteroid:'Asteroid',moon:'Moon',group:'Group',star:'Sun',aspect:'World aspect'};
 const novelNames=['Annals of Klepsis','Aurelia','Past Master','Sindbad: The Thirteenth Voyage','Iron Tongue of Midnight','Space Chantey','Dark Shine','The Reefs of Earth'];
-const relationNames={catalogued_around:'Catalogued around',moon_of:'Moon of',aspect_of:'Aspect of',member_of:'Member of',belongs_to_system:'Belongs to system',narrative_sequence:'Next named episode',time_reversal:'Returns through reversed time to',reported_last_leg:'Reported last leg to',contained_in:'Contained in',located_in:'Located in',entrance_to:'Has entrances to',shares_underground:'Shares the underground'};
+// The first label describes an outgoing edge, the second an incoming one.
+const relationNames={
+ catalogued_around:['Sun in Butler’s catalogue','Worlds in Butler’s catalogue'],
+ moon_of:['Orbits','Moons'],
+ aspect_of:['Aspect of','Other aspect'],
+ member_of:['Belt','Member'],
+ belongs_to_system:['System','Island-planets'],
+ narrative_sequence:['Next episode','Previous episode'],
+ time_reversal:['Return through reversed time to','Return through reversed time from'],
+ reported_last_leg:['Reported destination','Reported last stop before home'],
+ contained_in:['Enclosed in','Contains'],
+ located_in:['Located in','Within it'],
+ entrance_to:['Entrances to','Entrances on'],
+ shares_underground:['Shared interior','Worlds sharing this interior']
+};
+function connections(edges,id){
+ const groups=new Map();
+ for(const edge of edges){
+  const outgoing=edge.from===id;
+  const label=relationNames[edge.kind][outgoing?0:1];
+  const otherId=outgoing?edge.to:edge.from;
+  if(!groups.has(label))groups.set(label,[]);
+  const name=entries.get(otherId).name;
+  groups.get(label).push(`<div><button data-entry="${escapeHtml(otherId)}">${escapeHtml(name)}</button>${edge.note?`<p class="hint">${escapeHtml(edge.note)}</p>`:''}</div>`);
+ }
+ return [...groups].map(([label,items])=>`<div class="relation" role="group" aria-label="${escapeHtml(label)}"><p class="relation-label">${escapeHtml(label)}</p><div class="relation-items">${items.join('')}</div></div>`).join('');
+}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 const normalized=foldName;
 function formatSource(c,escape){
@@ -310,7 +340,7 @@ function foldName(value){
 }
 function matchName(item,q,display=''){
  if(!q)return 0;
- const keys=[item.name,item.name.replace(/ \([^)]*\)$/,''),display,...(item.altName||'').split(' / '),...(item.searchNames||[])].filter(Boolean).map(foldName);
+ const keys=[item.name,item.name.replace(/ \([^)]*\)$/,''),display,...(item.altName||'').split(' / '),...(item.searchNames||[]),...(item.placeNames||[])].filter(Boolean).map(foldName);
  if(keys.includes(q))return 0;
  if(keys.some(key=>key.startsWith(q)))return 1;
  return keys.some(key=>key.includes(q))?2:3;
@@ -545,7 +575,7 @@ function draw(){
 }
 function panel(id){const x=entries.get(id);if(!x)return;chosen=id;let r=register.relationships.filter(e=>e.from===id||e.to===id);const sceneEdgeIds=new Set(activeScene.renderedRelations);r.sort((a,b)=>Number(sceneEdgeIds.has(b.id))-Number(sceneEdgeIds.has(a.id)));const condensed=id==='selkirk-system';if(condensed)r=[];const p=$('reading-panel');
  const sourceKey=c=>c.story+'\n'+c.quote;const proofs=[...new Map(r.flatMap(e=>e.evidence).map(k=>register.evidence[k]).map(c=>[sourceKey(c),c])).values()];const seen=new Set(proofs.map(sourceKey));const other=x.citations.filter(c=>!seen.has(sourceKey(c)));
- p.innerHTML=`<div class="tag">${escapeHtml(x.typeLabel||typeNames[x.type]||x.type)}</div><h2>${escapeHtml(x.name)}</h2>${x.altName?`<p class="alias">${escapeHtml(x.altName)}</p>`:''}<div class="panel-actions">${nodeMap.has(id)&&mode==='map'?'<button id="focus-place">Center here</button>':''}<a class="panel-link" href="#${encodeURIComponent(activeScene.id)}/${encodeURIComponent(id)}" target="_blank" rel="noopener" aria-label="Open this map location in a new tab">Map link</a><a class="panel-link" href="atlas.html#${encodeURIComponent(x.catalogueTarget||id)}" data-full-entry>Full entry</a></div><p class="description">${descriptionHtml(x.description,x.descriptionTitles)}</p><h3>Connections</h3>${condensed?'<p class="hint">Choose List to see the island-planets. The question mark beside Dog Robber refers to its uncertain identity with Horse Robber.</p>':''}${r.map(e=>{const isFrom=e.from===id;const otherId=isFrom?e.to:e.from;return `<div class="relation"><p class="relation-label">${escapeHtml(entries.get(e.from).name)} · ${escapeHtml(relationNames[e.kind].toLowerCase())} · ${escapeHtml(entries.get(e.to).name)}</p><button data-entry="${escapeHtml(otherId)}">${escapeHtml(entries.get(otherId).name)}</button>${e.note?`<p class="hint">${escapeHtml(e.note)}</p>`:''}</div>`;}).join('')||(condensed?'':'<p class="hint">No connections are mapped for this entry.</p>')}${proofs.length?'<h3>Source passages</h3>'+proofs.map(evidence).join(''):''}${other.length?`<details><summary>Further passages (${other.length})</summary>${other.map(evidence).join('')}</details>`:''}`;
+ p.innerHTML=`<div class="tag">${escapeHtml(x.typeLabel||typeNames[x.type]||x.type)}</div><h2>${escapeHtml(x.name)}</h2>${x.altName?`<p class="alias">${escapeHtml(x.altName)}</p>`:''}<div class="panel-actions">${nodeMap.has(id)&&mode==='map'?'<button id="focus-place">Center here</button>':''}${nodeMap.has(id)?`<a class="panel-link" href="#${encodeURIComponent(activeScene.id)}/${encodeURIComponent(id)}" target="_blank" rel="noopener" aria-label="Open this map location in a new tab">Map link</a>`:''}<a class="panel-link" href="atlas.html#${encodeURIComponent(x.catalogueTarget||id)}" data-full-entry>Full entry</a></div><p class="description">${descriptionHtml(x.description,x.descriptionTitles)}</p><h3>Connections</h3>${condensed?'<p class="hint">Choose List to see the island-planets. The list marks Dog Robber with a question mark because Katz may mean Horse Robber.</p>':''}${connections(r,id)||(condensed?'':'<p class="hint">No connections are mapped for this entry.</p>')}${proofs.length?'<h3>Source passages</h3>'+proofs.map(evidence).join(''):''}${other.length?`<details><summary>Further passages (${other.length})</summary>${other.map(evidence).join('')}</details>`:''}`;
  if(mode==='list')$('list-view').querySelectorAll('.list-row').forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===chosen)));
  p.scrollTop=0;p.querySelectorAll('[data-entry]').forEach(b=>b.addEventListener('click',()=>{select(b.dataset.entry);if(matchMedia('(max-width:860px)').matches)showReading();}));const fb=$('focus-place');if(fb)fb.addEventListener('click',()=>center(id));$('status').textContent=x.name+' selected. Sources are in the reading panel.';updateFinder();requestDraw();
 }
@@ -632,7 +662,7 @@ $('reading-panel').addEventListener('click',e=>{
 function openAtlas(options={}){
  atlasTrigger=document.activeElement;
 
- const url=new URL('atlas.html',location.href);url.searchParams.set('v','20261221-1');
+ const url=new URL('atlas.html',location.href);url.searchParams.set('v','20261221-2');
  if(options.search)url.searchParams.set('q',options.search);
  if(options.entry&&entries.has(options.entry))url.hash=entries.get(options.entry).catalogueTarget||options.entry;
  const frame=$('atlas-frame');
@@ -647,7 +677,7 @@ $('open-atlas').addEventListener('click',()=>openAtlas());
 $('search-full-atlas').addEventListener('click',()=>openAtlas({search:$('search').value}));
 window.addEventListener('message',event=>{
  if(event.source!==$('atlas-frame').contentWindow||event.data?.type!=='atlas-entry'||!entries.has(event.data.id))return;
- const url=new URL('atlas.html',location.href);url.searchParams.set('v','20261221-1');url.hash=event.data.id;$('atlas-window').href=url.href;
+ const url=new URL('atlas.html',location.href);url.searchParams.set('v','20261221-2');url.hash=event.data.id;$('atlas-window').href=url.href;
 });
 $('close-atlas').addEventListener('click',()=>$('atlas-dialog').close());
 $('atlas-dialog').addEventListener('close',()=>{
