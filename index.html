@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lafferty · A Universe of Worlds</title><meta name="description" content="An interactive three-dimensional reading map of R. A. Lafferty’s fictional worlds."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Poppins:wght@400;500&amp;display=swap" rel="stylesheet"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lafferty · Celestial Atlas</title><meta name="description" content="An interactive three-dimensional reading map of R. A. Lafferty’s fictional worlds."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Poppins:wght@400;500&amp;display=swap" rel="stylesheet"><style>
 :root{color-scheme:dark;--sky:#0c141d;--panel:#14212c;--ink:#ede9de;--muted:#b7c2c9;--line:#344451;--accent:#eac68a;--focus:#9dd8f4}*{box-sizing:border-box}body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.5 Georgia,'Times New Roman',serif}button,input,select{font:14px/1.3 system-ui,sans-serif}button,a,summary,input,select{-webkit-tap-highlight-color:transparent}button,select,input{color:var(--ink);background:var(--panel);border:1px solid #526371;border-radius:3px;min-height:44px}button{cursor:pointer;padding:.55rem .8rem}button:hover{background:#253746}button[aria-pressed=true]{color:var(--sky);background:var(--accent);border-color:var(--accent)}a{color:var(--accent);text-underline-offset:.2em}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}.skip{position:absolute;top:-100px;z-index:9;background:var(--panel);padding:.7rem}.skip:focus{top:.6rem}header{padding:1.6rem 2rem 1.15rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:2rem}.kicker,.caption,.tag,.hint,.counts,.toolbar,.legend,.status,footer,label,.relation-label{font-family:system-ui,sans-serif}.kicker{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 .35rem}h1{font-weight:400;font-size:clamp(1.8rem,3.7vw,3rem);letter-spacing:-.03em;line-height:1.1;margin:0}.subtitle{color:var(--muted);font-size:1rem;margin:.55rem 0 0}.caption{font-size:.74rem;max-width:19rem;color:var(--muted);margin:0}.toolbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.8rem 2rem;border-bottom:1px solid var(--line)}.toolbar label{font-size:.75rem;display:flex;align-items:center;gap:.5rem}.toolbar select{padding:.45rem .6rem;max-width:240px}.toolbar .view-switch{display:flex;gap:.35rem;margin-left:auto}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:650px;height:calc(100dvh - 225px)}.map-area{position:relative;min-width:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#192635 0%,#0c141d 70%)}canvas{display:block;width:100%;height:100%;outline-offset:-4px!important;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.scene-note{position:absolute;top:1.1rem;left:1.4rem;margin:0;color:#c8d0d4;font-size:.72rem;font-family:system-ui,sans-serif;pointer-events:none}.scene-controls{position:absolute;bottom:3.7rem;left:1.2rem;display:flex;gap:.35rem;flex-wrap:wrap;max-width:calc(100% - 2.4rem)}.scene-controls button{background:#14212ce8;min-width:44px}.legend{position:absolute;bottom:1rem;left:1.4rem;display:flex;gap:1rem;font-size:.68rem;color:var(--muted);pointer-events:none}.legend span{display:flex;align-items:center;gap:.4rem}.swatch{width:7px;height:7px;border-radius:50%;background:#eac68a}.swatch.world{background:#9bbdce}.swatch.moon{background:#c7d1d3}.panel{background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:1.4rem 1.45rem 2rem;scrollbar-width:thin;scrollbar-color:#526371 transparent}.panel h2{font-size:1.8rem;font-weight:400;line-height:1.15;margin:.55rem 0 .6rem}.panel .description{font-size:1rem;margin:.8rem 0 1.3rem}.panel .tag{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}.panel .alias{color:var(--muted);font-style:italic;font-size:.95rem}.panel h3{font-size:1.1rem;font-weight:400;margin:1.5rem 0 .8rem}.panel figure{margin:0 0 1.4rem;padding-left:.8rem;border-left:2px solid #516372}.panel blockquote{font-size:1rem;margin:0 0 .5rem}.panel figcaption{font-size:.84rem;color:var(--muted)}.panel figcaption p{margin:.35rem 0}.panel details{margin:.8rem 0;border-top:1px solid var(--line);padding:.6rem 0}.panel summary{cursor:pointer;padding:.4rem 0;min-height:44px;font-size:.95rem}.panel .panel-link{font-size:.75rem}.panel-actions{display:flex;gap:.5rem;flex-wrap:wrap}.relation{margin-bottom:1rem}.relation-label{font-size:.7rem;color:var(--muted);margin:.3rem 0 .55rem}.relation button{font-size:.75rem;margin-bottom:.55rem;text-align:left}.browser{position:absolute;top:0;left:0;bottom:0;width:265px;background:#111d27f5;border-right:1px solid var(--line);padding:1rem;overflow:auto;z-index:2}.browser label{display:block;font-size:.75rem;margin-bottom:.4rem}.browser input{width:100%;padding:.6rem;font-size:16px;margin-bottom:.8rem}.browser .close{float:right;margin:-.45rem 0 .4rem .3rem}.browser ul{list-style:none;margin:0;padding:0}.browser li button{width:100%;display:block;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font-family:Georgia,serif;font-size:1rem}.browser li button[aria-current=true]{background:#263a47;color:var(--accent)}.browser .counts{font-size:.7rem;color:var(--muted)}.list-view{height:100%;overflow:auto;padding:1.4rem 2rem}.list-view h2{font-weight:400;margin:0 0 1rem}.list-view .list-row{display:block;width:100%;text-align:left;margin:.5rem 0;padding:1rem;font-family:Georgia,serif;font-size:1.2rem}.list-row small{display:block;font:12px system-ui,sans-serif;color:var(--muted);margin-top:.35rem}.status{padding:.65rem 2rem;color:var(--muted);font-size:.7rem;border-top:1px solid var(--line)}footer{padding:.7rem 2rem 1.2rem;display:flex;justify-content:space-between;gap:1rem;color:var(--muted);font-size:.68rem}.help{max-width:65ch;margin:2rem auto;padding:1.5rem;line-height:1.6}.help p{margin:.6rem 0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.hint{font-size:.75rem;color:var(--muted)}
 @media(min-width:1550px){.workspace{grid-template-columns:minmax(0,1fr) 420px}.panel{padding:2rem}.panel .description,.panel blockquote{font-size:1.08rem}}
 @media(max-width:1000px){.workspace{grid-template-columns:minmax(0,1fr) 310px}.panel{padding:1.1rem}.caption{max-width:15rem}.scene-controls{gap:.25rem}.scene-controls button{padding:.45rem}.toolbar{padding:.65rem 1rem}}
@@ -173,17 +173,123 @@ body.embedded .header-actions .window-link{font-size:12px}
  body.embedded .header-tools{margin-left:auto}
 }
 @media print{body{background:white;color:black}.panel{padding:0}.reading-header{display:none!important}}
-</style></head><body><script>if(self!==top)document.body.classList.add("embedded");</script><a class="skip" href="#reading-panel">Skip to selected place</a><header><div><p class="kicker">R. A. Lafferty</p><h1>A Universe of Worlds</h1><p class="subtitle" id="scene-subtitle">Sol and the Centauri suns</p></div><div class="header-tools"><p class="caption" id="scene-caption">The seventeen worlds of Butler’s catalogue in “World Abounding,” with their moons.</p><div class="header-actions"><button id="open-atlas" aria-haspopup="dialog" aria-controls="atlas-dialog">Atlas</button><a class="window-link" id="open-window" href="https://mumbrumber101-hub.github.io/ngmmy/" target="_blank" rel="noopener" aria-label="Open map in a full browser window">Full window <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2h5v5M14 2 7 9M6 3H2v11h11v-4"/></svg></a></div></div></header>
-<div class="toolbar" aria-label="Map controls"><label>Scene <select id="scene-select"></select></label><button id="browse" aria-expanded="false" aria-controls="browser">Find in this scene</button><div class="view-switch" role="group" aria-label="View"><button id="map-mode" aria-pressed="true">3D map</button><button id="list-mode" aria-pressed="false">List</button></div><button class="options-toggle" id="options-toggle" aria-expanded="false" aria-controls="map-options">Options</button><div class="map-options" id="map-options"><label id="region-label">Region <select id="region"><option value="all">Whole scene</option><option value="sol">Sol</option><option value="proxima">Proxima</option><option value="alpha">Alpha</option><option value="beta">Beta</option></select></label><button id="reset">Reset view</button><button id="help-toggle" aria-expanded="false" aria-controls="help">How to explore</button></div></div>
-<section class="help" id="help" hidden aria-label="How to explore"><button class="help-close" id="close-help">Close help</button><p>Drag to turn the scene. Pinch or use the zoom buttons to move closer. Select a world or a connecting line to read its sources. Use Find in this scene or List to choose an entry by name.</p><p>Keyboard: focus the map, then use the arrow keys to turn, + or − to zoom, Home to reset, and [ or ] to move between places. Enter opens the selected place in the reading panel.</p><p>The Scene menu offers five views: Butler’s catalogue, the island-planets of Selkirk, the voyage of Space Chantey, the enclosed worlds, and Aeaea’s shared underground. In the catalogue, lines join each world to its sun and each moon to its world. In the voyage, arrows follow the order of the narrative; the dashed arrow marks the return through reversed time, and the dotted arrow Roadstrum’s disputed report of a last leg by way of Mars. In the enclosed worlds, frames show the model in Barnaby’s study with its city, and the realm inside Toby’s bullet. Sizes and positions are schematic.</p></section>
-<main class="workspace"><div class="map-area" id="map-area"><canvas id="scene" tabindex="0" role="img" aria-label="Rotatable schematic of Sol and the Centauri suns. Use Find in this scene or List for entries in this scene." aria-describedby="scene-instructions"></canvas><p class="scene-note" id="scene-instructions">Drag to turn. Select a place to read about it.</p><div class="scene-controls" id="scene-controls"><button data-turn="left" aria-label="Turn left">←</button><button data-turn="right" aria-label="Turn right">→</button><button data-turn="up" aria-label="Tilt up">↑</button><button data-turn="down" aria-label="Tilt down">↓</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="read-selection">Read selection</button></div><div class="legend" id="legend"><span><i class="swatch"></i>Sun</span><span><i class="swatch world"></i>Catalogue world</span><span><i class="swatch moon"></i>Moon or pair</span></div><div class="list-view" id="list-view" hidden></div><aside class="browser" id="browser" hidden aria-label="Find in this scene"><button class="close" id="close-browser" aria-label="Close place finder">×</button><label for="search">Find in this scene</label><input id="search" type="search" placeholder="Name or alias" autocomplete="off"><p class="counts" id="find-count"></p><button id="search-full-atlas">Search full atlas</button><ul id="place-list"></ul></aside></div><div class="reading-header"><button class="reading-back" id="reading-back" aria-controls="reading-panel">← Back to map</button><span>Selected place</span></div><aside class="panel" id="reading-panel" tabindex="-1" aria-label="Selected place and sources"></aside></main>
-<div class="status" id="status" role="status" aria-live="polite"></div><dialog class="atlas-dialog" id="atlas-dialog" aria-label="Celestial Atlas"><div class="atlas-bar"><button id="close-atlas" autofocus>← Back to map</button><h2>Celestial Atlas</h2><a class="window-link" id="atlas-window" href="https://mumbrumber101-hub.github.io/ngmmy/atlas.html" target="_blank" rel="noopener" aria-label="Open atlas in a full browser window">Full window <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2h5v5M14 2 7 9M6 3H2v11h11v-4"/></svg></a></div><iframe class="atlas-frame" id="atlas-frame" title="Celestial Atlas of R. A. Lafferty" sandbox="allow-scripts"></iframe></dialog><noscript><p class="help">This map requires JavaScript.</p></noscript><script src="atlas-data.js?v=20261114b"></script>
+</style><style id="atlas-reader">
+/* The site supplies a single title and its own full-screen control. */
+@media screen {
+ .embedded .window-link,.atlas-bar h2{display:none}
+ .embedded>header{flex-wrap:nowrap}
+ .embedded>header>div:first-child{flex:1;min-width:0}
+ .header-actions #open-atlas{color:var(--link);border-color:var(--link);white-space:nowrap}
+ .toolbar .view-switch button{white-space:nowrap}
+ .panel .description,.help p{font:400 21px/1.5 var(--serif)}
+ .panel .alias{font:italic 19px/1.4 var(--serif);margin:.45rem 0}
+ .panel .tag,.relation-label,.panel .hint,.status,.scene-note,.legend,.browser .counts{font-size:12px}
+ .panel figure{border-left:3px solid var(--link);padding-left:15px}
+ .panel blockquote{font:400 20px/1.5 var(--serif);white-space:pre-line;overflow-wrap:anywhere}
+ .panel figcaption,.panel .source-link{font:400 17px/1.45 var(--serif)}
+ .panel h3{margin-top:1.1rem}
+ .panel-actions{gap:0 12px}
+ .panel-actions button{font-size:13px}
+ .panel .description{margin:.65rem 0}
+ .panel .relation-label{margin:0}
+ .panel .relation{margin:.65rem 0}
+ .relation button{min-height:40px}
+ .panel .source-link{color:var(--link);border:none;padding:0;text-decoration:underline;text-underline-offset:.2em}
+ .relation button,.panel .source-link{overflow-wrap:anywhere}
+ .browser,.list-view,.panel{scrollbar-width:thin;scrollbar-color:#82938e var(--paper)}
+ .browser li button{font:400 20px/1.25 var(--serif)}
+ .atlas-bar{min-height:52px;padding:.35rem .9rem}
+ .atlas-dialog::backdrop{background:var(--paper)}
+ .list-view .list-row[aria-current=true]{border-color:var(--link);background:#eaf0ea}
+}
+@media screen and (min-width:861px){
+ .toolbar{display:flex;gap:.65rem;padding:.6rem 1.1rem;flex-wrap:wrap;align-items:center}
+ .toolbar>label{margin-right:auto}
+ .toolbar .view-switch{margin-left:0}
+ .map-options{display:contents}
+ .map-options label{order:-1;margin-right:0}
+ .toolbar>label{order:-2}
+ .toolbar select{font-size:13px;padding:6px}
+ .toolbar button{font-size:13px;padding:.45rem .65rem}
+ #read-selection{display:none}
+ .panel{padding:1.1rem 1.25rem 2.1rem}
+}
+@media screen and (min-width:861px) and (max-width:1120px){
+ .options-toggle{display:block}
+ .map-options{position:absolute;z-index:5;top:calc(100% - 1px);right:1rem;display:none;background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 24px #20261f20;padding:.8rem}
+ .map-options[data-open=true]{display:flex;gap:.55rem}
+}
+@media screen and (max-width:860px){
+ .map-area{height:clamp(460px,74vw,520px)}
+ .toolbar .view-switch{min-width:max-content}
+ .toolbar .view-switch button{padding:.4rem .6rem}
+ .toolbar select{min-width:0;font-size:16px}
+ .map-options label select{width:auto;flex:1}
+ .scene-note{font-size:11px}
+ .legend{font-size:11px;gap:.6rem}
+ .scene-controls{max-width:none;left:10px;right:10px}
+ .browser{width:min(310px,100%)}
+ .browser .close{min-width:44px}
+ .embedded.atlas-open{height:752px;overflow:hidden}
+ .embedded.atlas-open .atlas-dialog{height:min(752px,100dvh)}
+ .atlas-bar{padding:.35rem .65rem}
+ .reading-header{justify-content:space-between}
+ .panel{padding:.45rem 1.1rem 1.3rem}
+ .panel .description{max-width:38em}
+ .panel figure{max-width:36em}
+}
+@media screen and (max-width:680px){
+ .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;flex-wrap:nowrap}
+ .toolbar>label{grid-column:1;grid-row:1}
+ #browse{grid-column:2;grid-row:1}
+ .toolbar .view-switch{grid-column:1;grid-row:2;margin:0}
+ .options-toggle{grid-column:2;grid-row:2}
+ .toolbar>label select{flex:1}
+ .scene-controls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;bottom:2.65rem}
+ .scene-controls button{min-width:0;font-size:16px;padding:0}
+ #read-selection{grid-column:1/-1;width:100%;text-align:center;padding:0;font-size:13px}
+ .legend{bottom:.75rem}
+}
+@media screen and (max-width:440px){
+ body.embedded>header{display:flex;flex-wrap:nowrap;align-items:center;padding:10px 12px}
+ body.embedded>header>div:first-child{flex:1}
+ body.embedded #scene-subtitle{font-size:20px}
+ .header-tools{margin:0}
+ .header-actions #open-atlas{font-size:12px}
+ .toolbar{grid-template-columns:minmax(0,1fr) auto auto;gap:6px;padding:8px 10px}
+ .toolbar>label{grid-column:1/-1;grid-row:1}
+ .toolbar .view-switch{grid-column:1;grid-row:2;gap:4px}
+ #browse{grid-row:2;grid-column:2}
+ .options-toggle{grid-row:2;grid-column:3}
+ .toolbar .view-switch button,.toolbar button{padding:.4rem;font-size:12px;min-width:42px}
+ .toolbar #browse .long-label{display:none}
+ .scene-note{left:10px;right:10px}
+ .legend{font-size:10px;column-gap:9px;row-gap:3px;left:10px}
+ .legend span{gap:4px}
+ .scene-controls{gap:3px}
+ .map-area{height:504px}
+ .panel{padding:6px 15px 1rem}
+ .reading-header{padding:.6rem 15px}
+ .map-options{left:10px;right:10px;width:auto;max-width:none}
+}
+@media screen and (max-width:305px){
+ .toolbar .view-switch button,.toolbar button{padding:.35rem .3rem}
+ .scene-controls{left:6px;right:6px}
+}
+</style></head><body><script type="text/javascript">if(self!==top)document.body.classList.add("embedded");</script><a class="skip" href="#reading-panel">Skip to selected place</a><header><div><p class="kicker">R. A. Lafferty</p><h1>Celestial Atlas</h1><p class="subtitle" id="scene-subtitle">Sol and the Centauri suns</p></div><div class="header-tools"><p class="caption" id="scene-caption">The seventeen worlds of Butler’s catalogue in “World Abounding,” with their moons.</p><div class="header-actions"><button id="open-atlas" aria-haspopup="dialog" aria-controls="atlas-dialog">A–Z index</button><a class="window-link" hidden id="open-window" href="https://mumbrumber101-hub.github.io/ngmmy/" target="_blank" rel="noopener" aria-label="Open map in a full browser window">Full window <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2h5v5M14 2 7 9M6 3H2v11h11v-4"/></svg></a></div></div></header>
+<div class="toolbar" aria-label="Map controls"><label>Scene <select id="scene-select"></select></label><button id="browse" aria-expanded="false" aria-controls="browser" aria-label="Find in this scene">Find<span class="long-label"> in this scene</span></button><div class="view-switch" role="group" aria-label="View"><button id="map-mode" aria-pressed="true">3D map</button><button id="list-mode" aria-pressed="false">List</button></div><button class="options-toggle" id="options-toggle" aria-expanded="false" aria-controls="map-options">Options</button><div class="map-options" id="map-options"><label id="region-label">Region <select id="region"><option value="all">Whole scene</option><option value="sol">Sol</option><option value="proxima">Proxima</option><option value="alpha">Alpha</option><option value="beta">Beta</option></select></label><button id="reset">Reset view</button><button id="help-toggle" aria-expanded="false" aria-controls="help">How to explore</button></div></div>
+<section class="help" id="help" hidden aria-label="How to explore"><button class="help-close" id="close-help">Close help</button><p>Drag to turn the scene. Pinch or use the zoom buttons to move closer. Select a world or a connecting line to read its sources. Use Find in this scene or List to choose an entry by name.</p><p>Keyboard: focus the map, then use the arrow keys to turn, + or − to zoom, Home to reset, and [ or ] to move between places. Enter opens the selected place in the reading panel.</p><p>The five scenes show Butler’s catalogue, the island-planets of Selkirk, the voyage of <cite>Space Chantey</cite>, the enclosed worlds, and Aeaea’s shared underground. In the catalogue, lines join each world to its sun and each moon to its world. In the voyage, arrows follow the order of the narrative; the dashed arrow marks the return through reversed time, and the dotted arrow Roadstrum’s disputed report of a last leg by way of Mars. In the enclosed worlds, frames show the model in Barnaby’s study with its city, and the realm inside Toby’s bullet. Sizes and positions are schematic.</p></section>
+<main class="workspace"><div class="map-area" id="map-area"><canvas id="scene" tabindex="0" role="img" aria-label="Rotatable schematic of Sol and the Centauri suns. Use Find in this scene or List for entries in this scene." aria-describedby="scene-instructions"></canvas><p class="scene-note" id="scene-instructions">Drag to turn. Select a place to read about it.</p><div class="scene-controls" id="scene-controls"><button data-turn="left" aria-label="Turn left">←</button><button data-turn="right" aria-label="Turn right">→</button><button data-turn="up" aria-label="Tilt up">↑</button><button data-turn="down" aria-label="Tilt down">↓</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="read-selection">Read selection</button></div><div class="legend" id="legend"><span><i class="swatch"></i>Sun</span><span><i class="swatch world"></i>Catalogue world</span><span><i class="swatch moon"></i>Moon or pair</span></div><div class="list-view" id="list-view" hidden></div><aside class="browser" id="browser" hidden aria-label="Find in this scene"><button class="close" id="close-browser" aria-label="Close place finder">×</button><label for="search">Find in this scene</label><input id="search" type="search" placeholder="Name or alias" autocomplete="off"><p class="counts" id="find-count"></p><button id="search-full-atlas">Search all entries</button><ul id="place-list"></ul></aside></div><div class="reading-header"><button class="reading-back" id="reading-back" aria-controls="reading-panel">← Back to map</button><span>Selected place</span></div><aside class="panel" id="reading-panel" tabindex="-1" aria-label="Selected place and sources"></aside></main>
+<div class="status" id="status" role="status" aria-live="polite"></div><dialog class="atlas-dialog" id="atlas-dialog" aria-label="Celestial Atlas"><div class="atlas-bar"><button id="close-atlas" autofocus>← Back to map</button><h2>Celestial Atlas</h2><a class="window-link" id="atlas-window" href="https://mumbrumber101-hub.github.io/ngmmy/atlas.html" target="_blank" rel="noopener" aria-label="Open atlas in a full browser window">Full window <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2h5v5M14 2 7 9M6 3H2v11h11v-4"/></svg></a></div><iframe class="atlas-frame" id="atlas-frame" title="Celestial Atlas of R. A. Lafferty" sandbox="allow-scripts"></iframe></dialog><noscript><p class="help">This map requires JavaScript.</p></noscript><script src="atlas-data.js?v=20261221-1"></script>
 <script>
 
 
 const $=id=>document.getElementById(id);
 if(document.body.classList.contains('embedded')){$('scene-subtitle').setAttribute('role','heading');$('scene-subtitle').setAttribute('aria-level','2');}
 const entries=new Map(register.entities.map(x=>[x.id,x]));
+// Keep the points on the same schematic ring, in their recorded order.
+const belt=register.scenes.find(sc=>sc.id==='selkirk')?.nodes.filter(n=>n.kind!=='sun')||[];
+belt.forEach((n,i)=>{const a=i*2*Math.PI/belt.length;n.position=[13*Math.cos(a),0,13*Math.sin(a)];});
 let activeScene=register.scenes[0];
 let nodes=activeScene.nodes;
 let nodeMap=new Map(nodes.map(x=>[x.id,x]));
@@ -193,7 +299,22 @@ const typeNames={planet:'Planet',asteroid:'Asteroid',moon:'Moon',group:'Group',s
 const novelNames=['Annals of Klepsis','Aurelia','Past Master','Sindbad: The Thirteenth Voyage','Iron Tongue of Midnight','Space Chantey','Dark Shine','The Reefs of Earth'];
 const relationNames={catalogued_around:'Catalogued around',moon_of:'Moon of',aspect_of:'Aspect of',member_of:'Member of',belongs_to_system:'Belongs to system',narrative_sequence:'Next named episode',time_reversal:'Returns through reversed time to',reported_last_leg:'Reported last leg to',contained_in:'Contained in',located_in:'Located in',entrance_to:'Has entrances to',shares_underground:'Shares the underground'};
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function normalized(v){return v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").toLowerCase();}
+const normalized=foldName;
+function formatSource(c,escape){
+ const text=escape(sourceDetails(c));
+ return text.replace(/^(Basilisk|The New Mind|Four Stories|Golden Gate and Other Stories|Magazine of Horror|Nine Hundred Grandmothers|Strange Doings|Chrysalis 2|Galaxy|If|Universe 12|The Back Door of History|Infinity One|Worlds of Tomorrow|Isaac Asimov’s Science Fiction Magazine|Does Anyone Else Have Something Further to Add\?|Snake in His Bosom and Other Stories)(?=[, (])/,'<cite>$1</cite>');
+}
+function foldName(value){
+ return (value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘']/g,'')
+  .replace(/[\s\u2010-\u2015-]+/g,' ').trim().toLowerCase();
+}
+function matchName(item,q,display=''){
+ if(!q)return 0;
+ const keys=[item.name,item.name.replace(/ \([^)]*\)$/,''),display,...(item.altName||'').split(' / '),...(item.searchNames||[])].filter(Boolean).map(foldName);
+ if(keys.includes(q))return 0;
+ if(keys.some(key=>key.startsWith(q)))return 1;
+ return keys.some(key=>key.includes(q))?2:3;
+}
 
 function sourceDetails(c){return [c.edition,c.locator].filter(Boolean).join(', ');}
 function descriptionHtml(text,extraTitles=[]){
@@ -204,17 +325,18 @@ function descriptionHtml(text,extraTitles=[]){
  return out+escapeHtml(text.slice(last));
 }
 
-function evidence(c){return `<figure><blockquote>${escapeHtml(c.quote)}</blockquote><figcaption>${novelNames.includes(c.story)?`<cite>${escapeHtml(c.story)}</cite>`:`“${escapeHtml(c.story)}”`}${sourceDetails(c)?`<p>${escapeHtml(sourceDetails(c))}</p>`:''}${c.speaker?`<p>${escapeHtml(c.speaker)}</p>`:''}${c.note?`<p>${escapeHtml(c.note)}</p>`:''}</figcaption></figure>`;}
+function evidence(c){return `<figure><blockquote>${escapeHtml(c.quote)}</blockquote><figcaption>${novelNames.includes(c.story)?`<cite>${escapeHtml(c.story)}</cite>`:`“${escapeHtml(c.story)}”`}${sourceDetails(c)?`<p>${formatSource(c,escapeHtml)}</p>`:''}${c.speaker?`<p>${escapeHtml(c.speaker)}</p>`:''}${c.note?`<p>${escapeHtml(c.note)}</p>`:''}</figcaption></figure>`;}
 let chosen='sun-proxima',region='all',mode='map',yaw=-.08,pitch=.60,zoom=1,focus=[0,0,0],width=800,height=650,projected=[],lineHits=[],labelBoxes=[],pending=false;
 const canvas=$('scene'),ctx=canvas.getContext('2d');
-let fitUnit=12,drawTop=42,drawBottom=500;
+let fitX=12,fitY=12,fitUnit=12,drawTop=42,drawBottom=500;
 function visible(){return nodes.filter(n=>region==='all'||n.group===region);}
 function project(p,w=width,h=height){
  const x=p[0]-focus[0],y=p[1]-focus[1],z=p[2]-focus[2];
- const xx=x*Math.cos(yaw)-z*Math.sin(yaw),zz=x*Math.sin(yaw)+z*Math.cos(yaw);
+ const angle=yaw+(activeScene.id==='catalogue'&&region==='all'&&width<520?(width<305?.33:.13):0);
+ const xx=x*Math.cos(angle)-z*Math.sin(angle),zz=x*Math.sin(angle)+z*Math.cos(angle);
  const yy=y*Math.cos(pitch)-zz*Math.sin(pitch),depth=y*Math.sin(pitch)+zz*Math.cos(pitch);
  const f=68/(68+depth),unit=fitUnit*zoom/activeScene.home.zoom;
- return {x:w/2+xx*unit*f,y:(drawTop+drawBottom)/2-yy*unit*f,z:depth,f,unit};
+ return {x:w/2+xx*unit*f*fitX,y:(drawTop+drawBottom)/2-yy*unit*f*fitY,z:depth,f,unit};
 }
 function fitMap(){
  const area=$('map-area').getBoundingClientRect(),controls=$('scene-controls').getBoundingClientRect(),note=$('scene-instructions').getBoundingClientRect();
@@ -224,36 +346,76 @@ function fitMap(){
  (activeScene.enclosures||[]).forEach(frame=>{for(let i=0;i<8;i++)points.push(frame.center.map((v,k)=>v+(i&(1<<k)?1:-1)*frame.extent[k]));});
  let maxX=1,maxY=1;
  points.forEach(([x,y,z])=>{const xx=x*Math.cos(home.yaw)-z*Math.sin(home.yaw),zz=x*Math.sin(home.yaw)+z*Math.cos(home.yaw),yy=y*Math.cos(home.pitch)-zz*Math.sin(home.pitch),depth=y*Math.sin(home.pitch)+zz*Math.cos(home.pitch),f=68/(68+depth);maxX=Math.max(maxX,Math.abs(xx*f));maxY=Math.max(maxY,Math.abs(yy*f));});
- const side=Math.min(100,width*.15),vertical=Math.min(28,(drawBottom-drawTop)*.15);
- fitUnit=Math.max(.5,Math.min((width-2*side)/(2*maxX),(drawBottom-drawTop-2*vertical)/(2*maxY)));
+ // Allow space for names around the outer bodies. The views are schematic.
+ const journey=activeScene.kind==='journey',field=drawBottom-drawTop;
+ const selkirk=activeScene.id==='selkirk',compact=journey&&width<460;
+ const side=selkirk&&width>=590&&field>=348?199:Math.min(journey?80:selkirk?142:86,width*(compact?.093:selkirk?.21:.16));
+ const vertical=Math.min(compact?18:selkirk?45:36,field*.18);
+ const spanX=(width-2*side)/(2*maxX),spanY=(field-2*vertical)/(2*maxY);
+ fitUnit=Math.max(.5,Math.min(spanX,spanY));
+ fitX=activeScene.enclosures?1:Math.min(journey?3:2.2,spanX/fitUnit);
+ fitY=activeScene.enclosures?1:Math.min(journey?1.8:2.7,spanY/fitUnit);
+ // Give the four groups room for their labels in the narrow embedded view.
+ if(width<520&&activeScene.id==='catalogue'&&region==='all'&&field>=285){
+   fitX*=width<305?1.15:1.08;
+   fitY*=width<305?1.3:width<360?1.22:width>440?1.28:1.15;
+ }
 }
 function resize(){const r=$('map-area').getBoundingClientRect();width=r.width;height=r.height;if(!width||!height)return;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+'px';canvas.style.height=height+'px';if(ctx)ctx.setTransform(dpr,0,0,dpr,0,0);fitMap();requestDraw();}
 function requestDraw(){if(pending||mode!=='map'||!ctx)return;pending=true;requestAnimationFrame(()=>{pending=false;draw();});}
 function overlaps(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
-// Keep the selected place and visible suns labelled even in a crowded embedding.
-function placeMapLabel(n,textWidth,critical,occupied,obstacles,bounds){
- const w=Math.min(textWidth+8,bounds.w),h=20;
- if(w<12||bounds.h<h)return null;
- const within=b=>b.x>=bounds.x&&b.y>=bounds.y&&b.x+b.w<=bounds.x+bounds.w&&b.y+b.h<=bounds.y+bounds.h;
- const clearLabels=b=>!occupied.some(x=>overlaps(b,x));
- const clearNodes=b=>!obstacles.some(x=>overlaps(b,x));
- const near=[{x:n.x+n.r+12,y:n.y-10},{x:n.x-w-n.r-12,y:n.y-10},{x:n.x-w/2,y:n.y-n.r-28},{x:n.x-w/2,y:n.y+n.r+9}].map(b=>({...b,w,h}));
- const direct=near.find(b=>within(b)&&clearLabels(b)&&clearNodes(b));
- if(direct||!critical)return direct||null;
- // Try the whole drawable area, nearest to the object first. A leader line
- // retains the association when no adjacent position is available.
- let clear=null,nearby=null,clearDistance=Infinity,nearbyDistance=Infinity;
- for(let y=bounds.y;y<=bounds.y+bounds.h-h;y+=4){
-  for(let x=bounds.x;x<=bounds.x+bounds.w-w;x+=8){
-   const distance=(x+w/2-n.x)**2+(y+h/2-n.y)**2;
-   if(distance>=clearDistance&&distance>=nearbyDistance)continue;
-   const b={x,y,w,h,leader:true};if(!clearLabels(b))continue;
-   if(distance<nearbyDistance){nearby=b;nearbyDistance=distance;}
-   if(distance<clearDistance&&clearNodes(b)){clear=b;clearDistance=distance;}
+// A name can be displaced by its neighbours. Keep a clear line to its marker.
+function placeMapLabel(n,label,critical,obstacles,bounds){
+ const w=Math.min(Math.ceil(ctx.measureText(label).width)+7,bounds.w),h=19;
+ if(w<10||bounds.h<h)return null;
+ let best=null,cost=Infinity;
+ const xMax=bounds.x+bounds.w-w,yMax=bounds.y+bounds.h-h;
+ const journey=!!n.order,selkirk=activeScene.id==='selkirk';
+ const test=(x0,y0)=>{
+  const x=Math.min(xMax,Math.max(bounds.x,x0)),y=Math.min(yMax,Math.max(bounds.y,y0));
+  const x1=Math.min(x+w,Math.max(x,n.x)),y1=Math.min(y+h,Math.max(y,n.y));
+  const d=Math.hypot(x1-n.x,y1-n.y);
+  const cx=x+w/2-n.x,cy=y+h/2-n.y;
+  const inward=selkirk&&n.kind!=='sun'&&cx*(n.x-width/2)+cy*(n.y-(drawTop+drawBottom)/2)<0;
+  if(inward&&!critical)return;
+  const score0=d+.30*Math.abs(cx)+.28*Math.abs(cy);
+  if(score0>=cost||d>limit)return;
+  const box={x,y,w,h};
+  if(labelBoxes.some(b=>overlaps(box,b))||obstacles.some(b=>overlaps(box,b)))return;
+  let score=score0;
+  if(journey&&d>n.r+21&&!critical)return;
+  if(journey&&projected.some(p=>p.id!==n.id&&Math.hypot(p.x-x-w/2,p.y-y-h/2)<Math.hypot(cx,cy)))score+=36;
+  if(d>n.r+10){
+   for(const t of [.33,.66]){
+    const step={x:n.x+t*(x1-n.x)-2,y:n.y+t*(y1-n.y)-2,w:4,h:4};
+    if(labelBoxes.some(b=>overlaps(b,step))){if(!critical)return;score+=60;}
+   }
+  }
+  if(journey||activeScene.id==='catalogue'){
+   for(const l of lineHits){
+    for(const t of [.35,.65]){
+     const xx=l.a.x+t*(l.b.x-l.a.x),yy=l.a.y+t*(l.b.y-l.a.y);
+     if(x-2<xx&&xx<x+w+2&&y-2<yy&&yy<y+h+2)score+=journey?45:12;
+    }
+   }
+  }
+  if(score<cost){cost=score;best={...box,id:n.id,label,font:ctx.font,n,x1,y1,d,score};}
+ };
+ const limit=critical?Infinity:selkirk?47:56;
+ const gap=n.r+6;
+ for(const offset of [0,7,14,21,29,38,46,65,88,112]){
+  if(offset+gap>limit||offset+gap>cost)break;
+  const r=gap+offset;
+  for(const k of [.5,0,1,.25,.75]){
+   test(n.x-w*k,n.y-r-h);test(n.x-w*k,n.y+r);
+   test(n.x+r,n.y-k*h);test(n.x-r-w,n.y-k*h);
+   if(k===.5){
+    test(n.x+r,n.y+r);test(n.x-r-w,n.y-r-h);
+    test(n.x+r,n.y-r-h);test(n.x-r-w,n.y+r);
+   }
   }
  }
- return clear||nearby||
-  {x:Math.max(bounds.x,Math.min(n.x-w/2,bounds.x+bounds.w-w)),y:Math.max(bounds.y,Math.min(n.y-h/2,bounds.y+bounds.h-h)),w,h,leader:true};
+ return best;
 }
 function drawEnclosures(){
  (activeScene.enclosures||[]).forEach(frame=>{
@@ -283,16 +445,21 @@ function draw(){
  drawEnclosures();
  edges.forEach(e=>{
   if(activeScene.kind==='nested')return;
-  const a=positions.get(e.from),b=positions.get(e.to);if(!a||!b)return;
+  let a=positions.get(e.from),b=positions.get(e.to);if(!a||!b)return;
+  // Separate the outward and return arrows for the Vortex.
+  if(e.kind==='time_reversal'||e.to==='vortex'){
+   const len=Math.hypot(b.x-a.x,b.y-a.y)||1,dx=4*(b.y-a.y)/len,dy=-4*(b.x-a.x)/len;
+   a={x:a.x+dx,y:a.y+dy};b={x:b.x+dx,y:b.y+dy};
+  }
   const active=e.from===chosen||e.to===chosen,journey=activeScene.kind==='journey';
   if(activeScene.id==='selkirk'&&!active)return;
   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
   ctx.strokeStyle=active?'#d7bd88e6':journey?'#9ab2c3cc':'#708b9b70';
-  ctx.lineWidth=active?1.7:journey?1.4:1;
+  ctx.lineWidth=active?1.7:journey?1.4:1;if(activeScene.id==='selkirk'&&chosen==='selkirk-system'){ctx.lineWidth=1;ctx.strokeStyle='#d7bd8866';}
   ctx.setLineDash(e.kind==='reported_last_leg'?[2,6]:e.kind==='time_reversal'?[7,4]:e.kind==='moon_of'?[3,4]:e.status==='attributed'?[6,5]:[]);
   ctx.stroke();ctx.setLineDash([]);
   if(journey||e.kind==='entrance_to'){
-   const t=e.kind==='time_reversal'?.4:.65,px=a.x+(b.x-a.x)*t,py=a.y+(b.y-a.y)*t,ang=Math.atan2(b.y-a.y,b.x-a.x),size=journey?9:8;
+   const t=e.kind==='time_reversal'?.63:.65,px=a.x+(b.x-a.x)*t,py=a.y+(b.y-a.y)*t,ang=Math.atan2(b.y-a.y,b.x-a.x),size=journey?9:8;
    ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px-size*Math.cos(ang-.5),py-size*Math.sin(ang-.5));ctx.moveTo(px,py);ctx.lineTo(px-size*Math.cos(ang+.5),py-size*Math.sin(ang+.5));ctx.stroke();
   }
   lineHits.push({a,b,edge:e});
@@ -300,43 +467,101 @@ function draw(){
  projected.sort((a,b)=>b.z-a.z).forEach(n=>{
   const r=(n.kind==='sun'?10:n.kind==='world'?5.5:3.5)*Math.min(1.5,Math.max(.85,zoom*.75))*n.f;n.r=r;
   if(n.kind==='sun'){const glow=ctx.createRadialGradient(n.x,n.y,1,n.x,n.y,r*4.5);glow.addColorStop(0,palette[n.group]+'88');glow.addColorStop(1,palette[n.group]+'00');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(n.x,n.y,r*4.5,0,Math.PI*2);ctx.fill();}
+  // A short, numbered route key remains legible on the smallest screens.
+  if(n.order&&width<460){
+   n.r=10;
+   ctx.save();ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+   ctx.fillStyle=n.id===chosen?'#f2d6a9':'#13202d';ctx.fill();
+   ctx.strokeStyle=n.uncertain?'#e4c68b':'#b6ccd8';ctx.lineWidth=1.25;
+   if(n.uncertain)ctx.setLineDash([2,2]);ctx.stroke();
+   ctx.font='500 12px system-ui,sans-serif';ctx.fillStyle=n.id===chosen?'#0c141d':'#e1ecf7';ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.fillText(String(n.order),n.x,n.y);ctx.restore();return;
+  }
   if(!drawInteriorMarker(n,r)){const grad=ctx.createRadialGradient(n.x-r*.35,n.y-r*.35,r*.1,n.x,n.y,r);grad.addColorStop(0,n.kind==='sun'?'#fff2cf':n.kind==='world'?'#d1e1e8':'#f1eddf');grad.addColorStop(.55,n.kind==='sun'?palette[n.group]:n.kind==='world'?palette[n.group]:'#bac9cc');grad.addColorStop(1,n.kind==='sun'?'#92724f':'#334757');ctx.fillStyle=grad;ctx.beginPath();ctx.arc(n.x,n.y,r,0,Math.PI*2);ctx.fill();}if(n.uncertain){ctx.strokeStyle='#e4c68b';ctx.setLineDash([2,3]);ctx.beginPath();ctx.arc(n.x,n.y,r+4,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);}if(n.kind==='passage'){ctx.strokeStyle='#a2d9e8';ctx.beginPath();ctx.moveTo(n.x,n.y-r-5);ctx.lineTo(n.x+r+5,n.y);ctx.lineTo(n.x,n.y+r+5);ctx.lineTo(n.x-r-5,n.y);ctx.closePath();ctx.stroke();}
   if(n.kind==='moon_group'){ctx.fillStyle='#cfdbde';ctx.beginPath();ctx.arc(n.x+r+3,n.y-2,r*.75,0,Math.PI*2);ctx.fill();}
   n.r=n.kind==='region'?r*3.3:n.kind==='realm'?r+4:n.kind==='container'?r+3:n.kind==='moon_group'?r*1.75+3:r;
   if(n.id===chosen){ctx.strokeStyle='#f0cf97';ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(n.x,n.y,n.r+6,0,Math.PI*2);ctx.stroke();}
  });
- const priority=[...projected].sort((a,b)=>(b.id===chosen)-(a.id===chosen)||(b.kind==='sun')-(a.kind==='sun')||a.z-b.z);
- const avoid=projected.map(n=>({x:n.x-n.r-5,y:n.y-n.r-5,w:2*n.r+10,h:2*n.r+10}));
- const bounds={x:8,y:Math.max(8,drawTop-12),w:width-16,h:Math.max(20,drawBottom+12-Math.max(8,drawTop-12))};
- priority.forEach(n=>{
-  if(n.x<0||n.x>width||n.y<0||n.y>height)return;
-  ctx.font=n.kind==='sun'?'16px Georgia':'13px system-ui, sans-serif';
-  const label=(n.order?n.order+'. ':'')+n.name.replace(' · Grian Sun','');
-  const box=placeMapLabel(n,ctx.measureText(label).width,n.id===chosen||n.kind==='sun',labelBoxes,avoid,bounds);
-  if(!box)return;
-  labelBoxes.push({...box,id:n.id});
-  if(box.leader){
-   const x=Math.max(box.x,Math.min(n.x,box.x+box.w)),y=Math.max(box.y,Math.min(n.y,box.y+box.h));
-   ctx.strokeStyle=n.id===chosen?'#d7bd88b8':'#a5b6c199';ctx.lineWidth=.9;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(x,y);ctx.stroke();
-  }
-  ctx.fillStyle='#0c141df0';ctx.fillRect(box.x,box.y,box.w,box.h);
-  ctx.fillStyle=n.id===chosen?'#f2d6a9':n.kind==='sun'?palette[n.group]:'#dae1e5';ctx.fillText(label,box.x+4,box.y+15,box.w-8);
+ const numbered=activeScene.kind==='journey'&&width<460;
+ // Lay the ring out with parallel columns of names when all 47 names fit.
+ const ring=activeScene.id==='selkirk'&&width>=590&&drawBottom-drawTop>=348&&
+   projected.every(n=>n.x>=188&&n.x<=width-188&&n.y>=drawTop&&n.y<=drawBottom);
+ const important=n=>n.id===chosen?4:n.kind==='sun'?3:['robinsonnade','selkirk-name-not-supplied','selkirk-horse-robber'].includes(n.id)?2:0;
+ const priority=[...projected].sort((a,b)=>important(b)-important(a)||b.name.length-a.name.length);
+ const avoid=projected.map(n=>{
+  const r=n.r+(n.id===chosen?7:n.kind==='passage'||n.uncertain?6:3);
+  return {x:n.x-r,y:n.y-r,w:2*r,h:2*r};
  });
+ const bounds={x:5,y:drawTop-8,w:width-10,h:drawBottom-drawTop+16};
+ if(ring){
+  const worlds=projected.filter(n=>n.kind!=='sun').sort((a,b)=>a.x-b.x);
+  const inset=182,h=Math.min(22,Math.floor(bounds.h/24));
+  ctx.font=(h<17?'12px':'13px')+' system-ui, sans-serif';
+  [worlds.slice(0,23),worlds.slice(23)].forEach((side,i)=>{
+   const x1=i?width-inset:inset;
+   side.sort((a,b)=>a.y-b.y).forEach((n,k)=>{
+    const y=bounds.y+(bounds.h-h*side.length)/2+k*h,w=Math.ceil(ctx.measureText(n.name).width)+7;
+    const y1=y+h/2;
+    labelBoxes.push({x:i?x1:x1-w,y,w,h,id:n.id,label:n.name,font:ctx.font,n,x1,y1,d:Math.hypot(n.x-x1,n.y-y1)});
+   });
+  });
+ }
+ function layOut(ordered){
+  for(const n of ordered){
+   if(ring&&n.kind!=='sun')continue;
+   if(n.x<0||n.x>width||n.y<0||n.y>height)continue;
+   ctx.font=n.kind==='sun'?'16px Georgia':(width<430?'12px':'13px')+' system-ui, sans-serif';
+   const label=(n.order&&!numbered?n.order+'. ':'')+n.name.replace(' · Grian Sun','');
+   let box=placeMapLabel(n,label,n.id===chosen||n.kind==='sun',avoid,bounds);
+   if(!box&&n.order&&!numbered){
+    box=placeMapLabel(n,String(n.order),true,avoid,bounds);
+    if(box)box.score+=120;
+   }
+   if(box)labelBoxes.push(box);
+  }
+ 
+ }
+ layOut(priority);
+ if(!ring&&width<750&&activeScene.id!=='selkirk'&&!pointers.size&&labelBoxes.length<projected.length){
+  const quality=boxes=>boxes.reduce((score,b)=>score+110+(important(b.n)*180)-b.score,0);
+  let best=labelBoxes;
+  for(const order of [(a,b)=>a.name.length-b.name.length,(a,b)=>a.y-b.y,(a,b)=>b.y-a.y,(a,b)=>a.x-b.x,(a,b)=>b.x-a.x]){
+   labelBoxes=[];
+   layOut(priority.sort((a,b)=>important(b)-important(a)||order(a,b)));
+   if(quality(labelBoxes)>quality(best))best=labelBoxes;
+  }
+  labelBoxes=best;
+ }
+ for(const {n,x1,y1,d} of labelBoxes){
+  if(d<1)continue;
+  ctx.strokeStyle=n.id===chosen?'#d7bd88b8':'#a5b6c199';ctx.lineWidth=.9;ctx.setLineDash([]);ctx.beginPath();
+  ctx.moveTo(n.x+(x1-n.x)*n.r/d,n.y+(y1-n.y)*n.r/d);ctx.lineTo(x1,y1);ctx.stroke();
+ }
+ for(const {x,y,w,h,n,label,font} of labelBoxes){
+  ctx.font=font;ctx.fillStyle='#0c141dec';ctx.fillRect(x,y,w,h);
+  ctx.fillStyle=n.id===chosen?'#f2d6a9':n.kind==='sun'?palette[n.group]:'#dae1e5';
+  ctx.fillText(label,x+3.5,y+h/2+4.5,w-7);
+ }
 }
-function panel(id){const x=entries.get(id);if(!x)return;chosen=id;let r=register.relationships.filter(e=>e.from===id||e.to===id);const sceneEdgeIds=new Set(activeScene.renderedRelations);r.sort((a,b)=>Number(sceneEdgeIds.has(b.id))-Number(sceneEdgeIds.has(a.id)));const condensed=id==='selkirk-system';if(condensed)r=r.slice(0,1);const p=$('reading-panel');
+function panel(id){const x=entries.get(id);if(!x)return;chosen=id;let r=register.relationships.filter(e=>e.from===id||e.to===id);const sceneEdgeIds=new Set(activeScene.renderedRelations);r.sort((a,b)=>Number(sceneEdgeIds.has(b.id))-Number(sceneEdgeIds.has(a.id)));const condensed=id==='selkirk-system';if(condensed)r=[];const p=$('reading-panel');
  const sourceKey=c=>c.story+'\n'+c.quote;const proofs=[...new Map(r.flatMap(e=>e.evidence).map(k=>register.evidence[k]).map(c=>[sourceKey(c),c])).values()];const seen=new Set(proofs.map(sourceKey));const other=x.citations.filter(c=>!seen.has(sourceKey(c)));
- p.innerHTML=`<div class="tag">${escapeHtml(x.typeLabel||typeNames[x.type]||x.type)}</div><h2>${escapeHtml(x.name)}</h2>${x.altName?`<p class="alias">${escapeHtml(x.altName)}</p>`:''}<div class="panel-actions">${nodeMap.has(id)?'<button id="focus-place">Centre here</button>':''}<a class="panel-link" href="#${encodeURIComponent(activeScene.id)}/${encodeURIComponent(id)}">Direct link</a><a class="panel-link" href="atlas.html#${encodeURIComponent(x.catalogueTarget||id)}">Full atlas entry</a></div><p class="description">${descriptionHtml(x.description,x.descriptionTitles)}</p><h3>Connections</h3>${condensed?'<p class="hint">Each island-planet has its own entry under Find in this scene and List.</p>':''}${r.map(e=>{const isFrom=e.from===id;const otherId=isFrom?e.to:e.from;return `<div class="relation"><p class="relation-label">${escapeHtml(entries.get(e.from).name)} · ${escapeHtml(relationNames[e.kind].toLowerCase())} · ${escapeHtml(entries.get(e.to).name)}</p><button data-entry="${escapeHtml(otherId)}">${escapeHtml(entries.get(otherId).name)}</button>${e.note?`<p class="hint">${escapeHtml(e.note)}</p>`:''}</div>`;}).join('')||'<p class="hint">No connections are mapped for this entry.</p>'}${proofs.length?'<h3>Source passages</h3>'+proofs.map(evidence).join(''):''}${other.length?`<details><summary>Further passages (${other.length})</summary>${other.map(evidence).join('')}</details>`:''}`;
+ p.innerHTML=`<div class="tag">${escapeHtml(x.typeLabel||typeNames[x.type]||x.type)}</div><h2>${escapeHtml(x.name)}</h2>${x.altName?`<p class="alias">${escapeHtml(x.altName)}</p>`:''}<div class="panel-actions">${nodeMap.has(id)&&mode==='map'?'<button id="focus-place">Center here</button>':''}<a class="panel-link" href="#${encodeURIComponent(activeScene.id)}/${encodeURIComponent(id)}" target="_blank" rel="noopener" aria-label="Open this map location in a new tab">Map link</a><a class="panel-link" href="atlas.html#${encodeURIComponent(x.catalogueTarget||id)}" data-full-entry>Full entry</a></div><p class="description">${descriptionHtml(x.description,x.descriptionTitles)}</p><h3>Connections</h3>${condensed?'<p class="hint">Choose List to see the island-planets. The question mark beside Dog Robber refers to its uncertain identity with Horse Robber.</p>':''}${r.map(e=>{const isFrom=e.from===id;const otherId=isFrom?e.to:e.from;return `<div class="relation"><p class="relation-label">${escapeHtml(entries.get(e.from).name)} · ${escapeHtml(relationNames[e.kind].toLowerCase())} · ${escapeHtml(entries.get(e.to).name)}</p><button data-entry="${escapeHtml(otherId)}">${escapeHtml(entries.get(otherId).name)}</button>${e.note?`<p class="hint">${escapeHtml(e.note)}</p>`:''}</div>`;}).join('')||(condensed?'':'<p class="hint">No connections are mapped for this entry.</p>')}${proofs.length?'<h3>Source passages</h3>'+proofs.map(evidence).join(''):''}${other.length?`<details><summary>Further passages (${other.length})</summary>${other.map(evidence).join('')}</details>`:''}`;
+ if(mode==='list')$('list-view').querySelectorAll('.list-row').forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===chosen)));
  p.scrollTop=0;p.querySelectorAll('[data-entry]').forEach(b=>b.addEventListener('click',()=>{select(b.dataset.entry);if(matchMedia('(max-width:860px)').matches)showReading();}));const fb=$('focus-place');if(fb)fb.addEventListener('click',()=>center(id));$('status').textContent=x.name+' selected. Sources are in the reading panel.';updateFinder();requestDraw();
 }
 function select(id,hash=true){if(!entries.has(id))return;if(!nodeMap.has(id)){const next=register.scenes.find(sc=>sc.nodes.some(n=>n.id===id));if(next)switchScene(next.id,false);}const n=nodeMap.get(id);if(n&&region!=='all'&&n.group!==region){region=n.group;$('region').value=region;regionCamera();}panel(id);if(hash){const target=encodeURIComponent(activeScene.id)+'/'+encodeURIComponent(id);try{history.replaceState(null,'','#'+target);}catch{location.hash=target;}}}
 function center(id){const n=nodeMap.get(id);if(!n)return;focus=[...n.position];zoom=2;requestDraw();}
-function regionCamera(){focus=region==='all'?[0,0,0]:[...nodeMap.get('sun-'+region).position];zoom=region==='all'?activeScene.home.zoom:2.2;updateFinder();renderList();requestDraw();}
+function regionCamera(){focus=region==='all'?[0,0,0]:[...nodeMap.get('sun-'+region).position];zoom=region==='all'?activeScene.home.zoom:2.2;fitMap();updateFinder();renderList();requestDraw();}
 function reset(){yaw=activeScene.home.yaw;pitch=activeScene.home.pitch;regionCamera();}
 function changeZoom(factor){zoom=Math.max(.55,Math.min(5,zoom*factor));requestDraw();}
-function updateFinder(){const q=normalized($('search').value);const list=visible().filter(n=>normalized(n.name+' '+(entries.get(n.id).altName||'')).includes(q)).sort((a,b)=>a.name.localeCompare(b.name));$('place-list').replaceChildren();list.forEach(n=>{const li=document.createElement('li'),b=document.createElement('button');b.textContent=n.name;b.setAttribute('aria-current',String(n.id===chosen));b.addEventListener('click',()=>{select(n.id);showBrowser(false);});li.append(b);$('place-list').append(li);});$('find-count').textContent=list.length+' '+(list.length===1?'place':'places')+' in this view';}
-function renderList(){const div=$('list-view');div.replaceChildren();const h=document.createElement('h2');h.textContent=region==='all'?activeScene.subtitle:entries.get('sun-'+region).name;div.append(h);visible().sort((a,b)=>activeScene.kind==='journey'?a.order-b.order:a.name.localeCompare(b.name)).forEach(n=>{const b=document.createElement('button');b.className='list-row';b.innerHTML=escapeHtml((n.order?n.order+'. ':'')+n.name)+`<small>${escapeHtml(n.kind==='sun'?'Sun':activeScene.kind==='journey'?(n.uncertain?'Disputed last leg':n.retrospective?'Retrospective mention':'Narrative episode'):entries.get(n.id).typeLabel||typeNames[entries.get(n.id).type]||'Place')}</small>`;b.addEventListener('click',()=>{select(n.id);$('reading-panel').focus();});div.append(b);});}
+function updateFinder(){
+ const q=normalized($('search').value);
+ const list=visible().filter(n=>matchName(entries.get(n.id),q,n.name)<3)
+   .sort((a,b)=>matchName(entries.get(a.id),q,a.name)-matchName(entries.get(b.id),q,b.name)||a.name.localeCompare(b.name));
+ $('place-list').replaceChildren();list.forEach(n=>{const li=document.createElement('li'),b=document.createElement('button');b.textContent=n.name;b.setAttribute('aria-current',String(n.id===chosen));b.addEventListener('click',()=>{select(n.id);showBrowser(false);if(matchMedia('(max-width:860px)').matches)showReading();});li.append(b);$('place-list').append(li);});$('find-count').textContent=list.length+' '+(list.length===1?'place':'places')+' in this view';}
+function renderList(){const div=$('list-view');div.replaceChildren();const h=document.createElement('h2');h.textContent=region==='all'?activeScene.subtitle:entries.get('sun-'+region).name;div.append(h);visible().sort((a,b)=>activeScene.kind==='journey'?a.order-b.order:a.name.localeCompare(b.name)).forEach(n=>{const b=document.createElement('button');b.className='list-row';b.dataset.id=n.id;b.setAttribute('aria-current',String(n.id===chosen));b.innerHTML=escapeHtml((n.order?n.order+'. ':'')+n.name)+`<small>${escapeHtml(n.kind==='sun'?'Sun':activeScene.kind==='journey'?(n.uncertain?'Disputed last leg':n.retrospective?'Retrospective mention':'Narrative episode'):entries.get(n.id).typeLabel||typeNames[entries.get(n.id).type]||'Place')}</small>`;b.addEventListener('click',()=>{select(n.id);$('reading-panel').focus();});div.append(b);});}
 function showBrowser(on){$('browser').hidden=!on;$('browse').setAttribute('aria-expanded',String(on));if(on)$('search').focus();else $('browse').focus();}
-function view(next){mode=next;const map=next==='map';['scene','scene-note','scene-controls','legend'].forEach(id=>{const x=$(id==='scene-note'?'scene-instructions':id);x.hidden=!map;});$('list-view').hidden=map;$('map-mode').setAttribute('aria-pressed',String(map));$('list-mode').setAttribute('aria-pressed',String(!map));if(map)resize();else renderList();}
+function view(next){mode=next;const map=next==='map';['scene','scene-note','scene-controls','legend'].forEach(id=>{const x=$(id==='scene-note'?'scene-instructions':id);x.hidden=!map;});$('list-view').hidden=map;$('map-mode').setAttribute('aria-pressed',String(map));$('list-mode').setAttribute('aria-pressed',String(!map));if(map)resize();else renderList();panel(chosen);}
 function turn(dir){if(dir==='left')yaw-=.16;if(dir==='right')yaw+=.16;if(dir==='up')pitch+=.12;if(dir==='down')pitch-=.12;pitch=Math.max(-1.35,Math.min(1.35,pitch));requestDraw();}
 function point(e){const b=canvas.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top};}
 function pick(id){select(id);if(matchMedia('(max-width:860px)').matches)showReading();}
@@ -346,7 +571,7 @@ function hit(p){const lab=[...labelBoxes].reverse().find(b=>p.x>=b.x&&p.x<=b.x+b
 const pointers=new Map();let start=null,moved=false,lastPinch=0;
 canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,point(e));if(pointers.size===1){start=point(e);moved=false;}else{moved=true;lastPinch=0;}});
 canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;const old=pointers.get(e.pointerId),p=point(e);pointers.set(e.pointerId,p);if(pointers.size===2){const ps=[...pointers.values()],dist=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);if(lastPinch)changeZoom(dist/lastPinch);lastPinch=dist;return;}if(start&&Math.hypot(p.x-start.x,p.y-start.y)>5)moved=true;if(moved){yaw+=(p.x-old.x)*.006;pitch=Math.max(-1.35,Math.min(1.35,pitch+(p.y-old.y)*.005));requestDraw();}});
-canvas.addEventListener('pointerup',e=>{const canPick=!moved&&pointers.size===1;pointers.delete(e.pointerId);if(canPick)hit(point(e));lastPinch=0;});canvas.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);moved=true;lastPinch=0;});
+canvas.addEventListener('pointerup',e=>{const canPick=!moved&&pointers.size===1;pointers.delete(e.pointerId);if(!pointers.size)requestDraw();if(canPick)hit(point(e));lastPinch=0;});canvas.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);moved=true;lastPinch=0;});
 canvas.addEventListener('wheel',e=>{e.preventDefault();changeZoom(Math.exp(-e.deltaY*.001));},{passive:false});
 canvas.addEventListener('keydown',e=>{const dirs={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'};if(dirs[e.key]){e.preventDefault();turn(dirs[e.key]);}else if(['+','=','-','Home','[',']','Enter'].includes(e.key)){e.preventDefault();if(e.key==='Home')reset();else if(e.key==='Enter')showReading();else if(e.key==='['||e.key===']'){const ns=visible(),i=ns.findIndex(n=>n.id===chosen);select(ns[(Math.max(0,i)+(e.key===']'?1:-1)+ns.length)%ns.length].id);}else changeZoom(e.key==='-'?.85:1.18);}});
 document.querySelectorAll('[data-turn]').forEach(b=>b.addEventListener('click',()=>turn(b.dataset.turn)));$('zoom-in').addEventListener('click',()=>changeZoom(1.2));$('zoom-out').addEventListener('click',()=>changeZoom(1/1.2));$('reset').addEventListener('click',reset);$('region').addEventListener('change',()=>{region=$('region').value;regionCamera();select(region==='all'?activeScene.defaultEntry:'sun-'+region);});$('search').addEventListener('input',updateFinder);$('browse').addEventListener('click',()=>showBrowser($('browser').hidden));$('close-browser').addEventListener('click',()=>showBrowser(false));$('map-mode').addEventListener('click',()=>view('map'));$('list-mode').addEventListener('click',()=>view('list'));$('help-toggle').addEventListener('click',()=>{const on=$('help').hidden;$('help').hidden=!on;$('help-toggle').setAttribute('aria-expanded',String(on));resize();});
@@ -398,8 +623,16 @@ document.addEventListener('keydown',e=>{
 });
 
 
+let atlasTrigger=null;
+$('reading-panel').addEventListener('click',e=>{
+ const link=e.target.closest('a[data-full-entry]');
+ if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();openAtlas({entry:chosen});
+});
 function openAtlas(options={}){
- const url=new URL('atlas.html',location.href);
+ atlasTrigger=document.activeElement;
+
+ const url=new URL('atlas.html',location.href);url.searchParams.set('v','20261221-1');
  if(options.search)url.searchParams.set('q',options.search);
  if(options.entry&&entries.has(options.entry))url.hash=entries.get(options.entry).catalogueTarget||options.entry;
  const frame=$('atlas-frame');
@@ -407,18 +640,20 @@ function openAtlas(options={}){
  $('atlas-window').href=frame.src||url.href;
  if(!$('atlas-dialog').open)$('atlas-dialog').showModal();
  document.body.classList.add('atlas-open');
- if(matchMedia('(max-width:860px)').matches)$('close-atlas').scrollIntoView({block:'start',behavior:'auto'});
+ $('close-atlas').focus({preventScroll:true});
+ if(matchMedia('(max-width:860px)').matches)requestAnimationFrame(()=>$('close-atlas').scrollIntoView({block:'start',behavior:'auto'}));
 }
 $('open-atlas').addEventListener('click',()=>openAtlas());
 $('search-full-atlas').addEventListener('click',()=>openAtlas({search:$('search').value}));
 window.addEventListener('message',event=>{
  if(event.source!==$('atlas-frame').contentWindow||event.data?.type!=='atlas-entry'||!entries.has(event.data.id))return;
- const url=new URL('atlas.html',location.href);url.hash=event.data.id;$('atlas-window').href=url.href;
+ const url=new URL('atlas.html',location.href);url.searchParams.set('v','20261221-1');url.hash=event.data.id;$('atlas-window').href=url.href;
 });
 $('close-atlas').addEventListener('click',()=>$('atlas-dialog').close());
 $('atlas-dialog').addEventListener('close',()=>{
  document.body.classList.remove('atlas-open');
- $('open-atlas').focus();
+ const back=atlasTrigger?.isConnected?atlasTrigger:$('open-atlas');
+ requestAnimationFrame(()=>{back.focus({preventScroll:true});if(matchMedia('(max-width:860px)').matches)back.scrollIntoView({block:'center'});});
  resize();
 });
 
@@ -443,7 +678,7 @@ if(self!==top){
   requestAnimationFrame(()=>{
    heightQueued=false;
    if(!matchMedia('(max-width:860px)').matches)return;
-   const contentHeight=Math.ceil(document.body.getBoundingClientRect().height),height=document.documentElement.scrollHeight;
+   const contentHeight=Math.ceil(document.body.getBoundingClientRect().height)+44,height=document.documentElement.scrollHeight;
    const signature=contentHeight+':'+height;
    if(contentHeight>0&&signature!==lastHeightReport){
     lastHeightReport=signature;
@@ -454,7 +689,7 @@ if(self!==top){
  new ResizeObserver(reportEmbeddedHeight).observe(document.body);
  matchMedia('(max-width:860px)').addEventListener('change',()=>{lastHeightReport='';reportEmbeddedHeight();});
  window.addEventListener('load',reportEmbeddedHeight,{once:true});
- if(document.fonts)document.fonts.ready.then(reportEmbeddedHeight);
+ if(document.fonts)document.fonts.ready.then(()=>{resize();reportEmbeddedHeight();});
  reportEmbeddedHeight();
 }
 
